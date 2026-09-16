@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://qpxab2e611cr"]
+
+[ext_resource type="AudioStream" uid="uid://dvxkcd14u6pit" path="res://Audio/testBeat.wav" id="1_hpc76"]
+[ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
+[ext_resource type="Texture2D" uid="uid://d2s518kvkoj7y" path="res://Art/icon.svg" id="3_nhkr4"]
+[ext_resource type="Texture2D" uid="uid://b4sp8ah1t6vat" path="res://Art/placeholder.png" id="4_7rqgy"]
+[ext_resource type="Script" uid="uid://dunldo174u4e0" path="res://Scripts/BeatMover.gd" id="5_qxria"]
+
+[node name="Node2D" type="Node2D" unique_id=1753197792]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1996865690]
+stream = ExtResource("1_hpc76")
+autoplay = true
+
+[node name="BeatTracker" type="Node2D" parent="AudioStreamPlayer2D" unique_id=2062475685]
+script = ExtResource("2_tr2i4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1429559506]
+position = Vector2(150, 379)
+scale = Vector2(0.1, 1)
+texture = ExtResource("3_nhkr4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=123926398]
+position = Vector2(1000, 379)
+scale = Vector2(0.1, 1)
+texture = ExtResource("3_nhkr4")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=882785634]
+position = Vector2(575, 379)
+scale = Vector2(0.1, 1)
+texture = ExtResource("3_nhkr4")
+
+[node name="Placeholder" type="Sprite2D" parent="." unique_id=814088733]
+position = Vector2(575, 379)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("4_7rqgy")
+
+[node name="Placeholder2" type="Sprite2D" parent="." unique_id=2072570182]
+position = Vector2(585, 183)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("4_7rqgy")
+
+[node name="Placeholder3" type="Sprite2D" parent="." unique_id=1065500248]
+position = Vector2(60, 104)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("4_7rqgy")
+script = ExtResource("5_qxria")
+
+[connection signal="quarterBeat" from="AudioStreamPlayer2D/BeatTracker" to="Placeholder3" method="moveOnBeat"]
