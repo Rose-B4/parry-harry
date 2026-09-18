@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://cm4olej7twq7x" path="res://Scripts/enemy2.gd" id="8_r1hht"]
 [ext_resource type="Script" uid="uid://ttq3c8hf1m7i" path="res://Scenes/score_label.gd" id="8_rt664"]
 [ext_resource type="Script" uid="uid://nlen15tyur7b" path="res://Scenes/score_tracker.gd" id="9_x3vjv"]
+[ext_resource type="PackedScene" uid="uid://c7hnud4exebur" path="res://Scenes/parryParticle.tscn" id="10_t7n31"]
+[ext_resource type="Script" uid="uid://ckhqbvtq7roqm" path="res://Scripts/parry_particle.gd" id="11_76e5w"]
 
 [node name="Playtest" type="Node2D" unique_id=2017320541]
 
@@ -51,3 +53,7 @@ scoreTrackerPath = NodePath("../ScoreTracker")
 script = ExtResource("9_x3vjv")
 parrySystemPath = NodePath("../../AudioStreamPlayer2D/ParrySystem")
 enemyPath = NodePath("")
+
+[node name="ParryParticle" parent="." unique_id=823526563 instance=ExtResource("10_t7n31")]
+position = Vector2(280, 340)
+script = ExtResource("11_76e5w")

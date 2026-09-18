@@ -45,6 +45,7 @@ func getParried() -> void:
 		isAttackWindowOpen = false
 		print("parried")
 		position.x = 1000
+		$"../ParryParticle".Play()
 		modulate = Color.RED
 		await get_tree().create_timer(0.25).timeout
 		modulate = Color.WHITE
