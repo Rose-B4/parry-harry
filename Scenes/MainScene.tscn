@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qpxab2e611cr"]
 
-[ext_resource type="AudioStream" uid="uid://v5c66kbpcox5" path="res://Audio/testBeat.ogg" id="1_f140w"]
+[ext_resource type="AudioStream" uid="uid://dxw1eu60tgnli" path="res://Audio/trak4fri.ogg" id="1_f140w"]
 [ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
 [ext_resource type="Texture2D" uid="uid://d2s518kvkoj7y" path="res://Art/icon.svg" id="3_nhkr4"]
 [ext_resource type="Texture2D" uid="uid://b4sp8ah1t6vat" path="res://Art/placeholder.png" id="4_7rqgy"]
