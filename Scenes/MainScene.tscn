@@ -1,22 +1,35 @@
 [gd_scene format=3 uid="uid://qpxab2e611cr"]
 
-[ext_resource type="AudioStream" uid="uid://dxw1eu60tgnli" path="res://Audio/trak4fri.ogg" id="1_f140w"]
+[ext_resource type="AudioStream" uid="uid://dvxkcd14u6pit" path="res://Audio/testBeat.wav" id="1_hpc76"]
 [ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
+[ext_resource type="Script" uid="uid://bka15ffvqo2wi" path="res://Scenes/parry_system.gd" id="3_8ju71"]
 [ext_resource type="Texture2D" uid="uid://d2s518kvkoj7y" path="res://Art/icon.svg" id="3_nhkr4"]
 [ext_resource type="Texture2D" uid="uid://b4sp8ah1t6vat" path="res://Art/placeholder.png" id="4_7rqgy"]
 [ext_resource type="Script" uid="uid://dunldo174u4e0" path="res://Scripts/BeatMover.gd" id="5_qxria"]
 [ext_resource type="Script" uid="uid://bj3u4gt5647va" path="res://Scripts/SmoothMover.gd" id="5_y4jh7"]
 [ext_resource type="Script" uid="uid://u72iltsoyasd" path="res://Scripts/ButtonBar.gd" id="6_f140w"]
 [ext_resource type="Script" uid="uid://cmeejot1evpg6" path="res://Scripts/TimingIndicator.gd" id="6_q68mp"]
+[ext_resource type="Texture2D" uid="uid://bk64u80csq5ve" path="res://Art/harry.jpg" id="10_6rnll"]
+[ext_resource type="Script" uid="uid://c68lsw66c0l7o" path="res://Scenes/player.gd" id="10_xb4mg"]
+[ext_resource type="Script" uid="uid://bykh3ndf5q7af" path="res://Scenes/enemy.gd" id="11_6t1o7"]
+[ext_resource type="Script" uid="uid://cbprnq05dup4u" path="res://Scenes/attack_indicator.gd" id="12_5qxwa"]
+[ext_resource type="Texture2D" uid="uid://brkgkh45a2nmo" path="res://Art/bad.jpg" id="12_enc0b"]
+[ext_resource type="Script" uid="uid://ttq3c8hf1m7i" path="res://Scenes/score_label.gd" id="13_xc4hf"]
+[ext_resource type="Script" uid="uid://nlen15tyur7b" path="res://Scenes/score_tracker.gd" id="14_6rnll"]
 
 [node name="Node2D" type="Node2D" unique_id=1753197792]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1996865690]
-stream = ExtResource("1_f140w")
+stream = ExtResource("1_hpc76")
 autoplay = true
 
 [node name="BeatTracker" type="Node2D" parent="AudioStreamPlayer2D" unique_id=2062475685]
 script = ExtResource("2_tr2i4")
+
+[node name="ParrySystem" type="Node2D" parent="AudioStreamPlayer2D" unique_id=851396531]
+script = ExtResource("3_8ju71")
+beatTrackerPath = NodePath("../BeatTracker")
+enemyPath = NodePath("../../Enemy")
 
 [node name="LeftBar" type="Sprite2D" parent="." unique_id=1429559506]
 position = Vector2(150, 379)
@@ -57,5 +70,39 @@ scale = Vector2(0.14, 0.14)
 texture = ExtResource("4_7rqgy")
 script = ExtResource("5_qxria")
 
+[node name="Player" type="Sprite2D" parent="." unique_id=1793678762]
+position = Vector2(323, -95)
+scale = Vector2(0.19966443, 0.1974273)
+texture = ExtResource("10_6rnll")
+script = ExtResource("10_xb4mg")
+
+[node name="Enemy" type="Sprite2D" parent="." unique_id=772301523]
+position = Vector2(821, -92)
+scale = Vector2(0.2839674, 0.3104576)
+texture = ExtResource("12_enc0b")
+script = ExtResource("11_6t1o7")
+
+[node name="AttackIndicator" type="Sprite2D" parent="." unique_id=1121611532]
+position = Vector2(759, 187.00002)
+scale = Vector2(0.53125, 0.5859375)
+texture = ExtResource("3_nhkr4")
+script = ExtResource("12_5qxwa")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1682309218]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1174173370]
+offset_left = 881.0
+offset_top = 43.0
+offset_right = 1003.0
+offset_bottom = 147.0
+script = ExtResource("13_xc4hf")
+scoreTrackerPath = NodePath("../ScoreTracker")
+
+[node name="ScoreTracker" type="Node2D" parent="CanvasLayer" unique_id=527452801]
+script = ExtResource("14_6rnll")
+parrySystemPath = NodePath("../../AudioStreamPlayer2D/ParrySystem")
+enemyPath = NodePath("../../Enemy")
+
 [connection signal="buttonPressed" from="AudioStreamPlayer2D/BeatTracker" to="ButtonBar" method="_button_pressed"]
 [connection signal="quarterBeat" from="AudioStreamPlayer2D/BeatTracker" to="BeatMover" method="moveOnBeat"]
+[connection signal="attackLanded" from="Enemy" to="Player" method="takeDamage"]
