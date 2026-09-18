@@ -4,7 +4,7 @@ class_name ScoreTracker
 signal scoreChanged(score: int)
 
 @export var parrySystemPath : NodePath = "../ParrySystem"
-@export var enemyPath : NodePath = "../Enemy"
+@export var enemyPath : NodePath = "../Enemy2"
 
 @export var pointsPerParry : int = 100
 @export var streakBonusPerHit : int = 10   # extra points per consecutive successful parry
@@ -23,7 +23,7 @@ func _ready() -> void:
 	parrySystem.parrySuccess.connect(_on_parry_success)
 	# A "miss" here means an attack actually landed on the player - not just an
 	# off-beat button press.
-	enemy.attackLanded.connect(_on_attack_landed)
+	#enemy.attackLanded.connect(_on_attack_landed)
 
 func _on_parry_success(streak: int) -> void:
 	successfulParries += 1

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dw40x7arqa3oe"]
+
+[ext_resource type="Texture2D" uid="uid://clwd21j47eium" path="res://Art/harryronin.png" id="1_xhd6o"]
+
+[node name="ParryHarry" type="Sprite2D" unique_id=723248695]
+texture = ExtResource("1_xhd6o")

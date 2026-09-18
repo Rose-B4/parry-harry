@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c381030ghryhk"]
+
+[ext_resource type="AudioStream" uid="uid://dvxkcd14u6pit" path="res://Audio/testBeat.wav" id="1_ahqif"]
+[ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_r1hht"]
+[ext_resource type="Script" uid="uid://bka15ffvqo2wi" path="res://Scenes/parry_system.gd" id="3_t7n31"]
+[ext_resource type="Texture2D" uid="uid://clwd21j47eium" path="res://Art/harryronin.png" id="4_76e5w"]
+[ext_resource type="Script" uid="uid://c68lsw66c0l7o" path="res://Scenes/player.gd" id="5_kcrqj"]
+[ext_resource type="Texture2D" uid="uid://dyrhg1w6hwyd6" path="res://Art/enemyskeli.png" id="6_06cdl"]
+[ext_resource type="Script" uid="uid://cm4olej7twq7x" path="res://Scripts/enemy2.gd" id="8_r1hht"]
+[ext_resource type="Script" uid="uid://ttq3c8hf1m7i" path="res://Scenes/score_label.gd" id="8_rt664"]
+[ext_resource type="Script" uid="uid://nlen15tyur7b" path="res://Scenes/score_tracker.gd" id="9_x3vjv"]
+
+[node name="Playtest" type="Node2D" unique_id=2017320541]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1416154876]
+stream = ExtResource("1_ahqif")
+autoplay = true
+
+[node name="BeatTracker" type="Node2D" parent="AudioStreamPlayer2D" unique_id=1090733448]
+script = ExtResource("2_r1hht")
+
+[node name="ParrySystem" type="Node2D" parent="AudioStreamPlayer2D" unique_id=517127096]
+script = ExtResource("3_t7n31")
+beatTrackerPath = NodePath("../BeatTracker")
+enemyPath = NodePath("../../Enemy2")
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1177299635]
+position = Vector2(250, 320)
+scale = Vector2(0.64366615, 0.6364542)
+texture = ExtResource("4_76e5w")
+script = ExtResource("5_kcrqj")
+
+[node name="Enemy2" type="Sprite2D" parent="." unique_id=236253628]
+position = Vector2(1000.00006, 325)
+scale = Vector2(0.54823375, 0.59937626)
+texture = ExtResource("6_06cdl")
+script = ExtResource("8_r1hht")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=9635734]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1863589762]
+offset_left = 881.0
+offset_top = 43.0
+offset_right = 1003.0
+offset_bottom = 147.0
+script = ExtResource("8_rt664")
+scoreTrackerPath = NodePath("../ScoreTracker")
+
+[node name="ScoreTracker" type="Node2D" parent="CanvasLayer" unique_id=1869898964]
+script = ExtResource("9_x3vjv")
+parrySystemPath = NodePath("../../AudioStreamPlayer2D/ParrySystem")
+enemyPath = NodePath("")

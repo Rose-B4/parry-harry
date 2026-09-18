@@ -2,7 +2,7 @@ extends Node
 class_name BeatTracker
 
 
-@export var bpm : int = 120
+@export var bpm : float = 120
 
 @export var allowedOffset : float = 0.25
 
@@ -11,6 +11,7 @@ signal eighthBeat
 signal buttonPressed(offset: float)
 
 var lastOffset : float = 0
+var currentBeat : int = 1
 var currentOffset : float = 0
 
 func _process(delta: float) -> void:
@@ -20,6 +21,8 @@ func _process(delta: float) -> void:
 	# check if a quarter note just happend
 	if(currentOffset < lastOffset):
 		quarterBeat.emit()
+		currentBeat += 1
+		print(currentBeat)
 	# check if an eighth note just happened
 	elif(lastOffset < 0.5 && currentOffset > 0.5):
 		eighthBeat.emit()

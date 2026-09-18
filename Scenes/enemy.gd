@@ -20,10 +20,13 @@ signal attackLanded(damage: int)
 @export var attackDamage : int = 10
 
 var beatTracker : BeatTracker
-var beatCounter : int = 0
+#var beatTracker.currentBeat : int = 1
 var nextAttackBeat : int = 0
 var isTelegraphed : bool = false
 var isAttackWindowOpen : bool = false
+
+@export var moveAmount = 50
+@export var rightPosition = 1000
 
 func _ready() -> void:
 	beatTracker = get_node(beatTrackerPath)
@@ -37,7 +40,7 @@ func _process(_delta: float) -> void:
 	# True only in the narrow slice right around a beat landing - not the whole beat.
 	var nearBeat = offset < allowedOffset || offset > 1.0 - allowedOffset
 	# Which beat index that slice belongs to: the one just passed, or the one coming up.
-	var targetBeat = beatCounter + 1 if offset > 0.5 else beatCounter
+	var targetBeat = beatTracker.currentBeat + 1 if offset > 0.5 else beatTracker.currentBeat
 
 	var shouldBeOpen = nearBeat and targetBeat == nextAttackBeat
 
@@ -50,15 +53,17 @@ func _process(_delta: float) -> void:
 		_scheduleNextAttack()
 
 func _scheduleNextAttack() -> void:
-	nextAttackBeat = beatCounter + beatsBetweenAttacks
+	nextAttackBeat = beatTracker.currentBeat + beatsBetweenAttacks
 	isTelegraphed = false
 
 func _on_quarter_beat() -> void:
-	beatCounter += 1
-	var beatsUntilAttack = nextAttackBeat - beatCounter
+	#beatTracker.currentBeat += 1
+	var beatsUntilAttack = nextAttackBeat - beatTracker.currentBeat
 	if beatsUntilAttack == telegraphLeadBeats and not isTelegraphed:
 		isTelegraphed = true
 		attackTelegraphed.emit()
+	if(beatsUntilAttack != 0):
+		position.x += moveAmount
 
 # Called by ParrySystem when the player successfully parries during this window.
 func getParried() -> void:
@@ -66,3 +71,4 @@ func getParried() -> void:
 		isAttackWindowOpen = false
 		attackParried.emit()
 		_scheduleNextAttack()
+		position.x = rightPosition

@@ -8,15 +8,15 @@ signal parrySuccess(streak: int)
 signal parryMissed()
 
 @export var beatTrackerPath : NodePath = "../AudioStreamPlayer2D/BeatTracker"
-@export var enemyPath : NodePath = "../Enemy"
+@export var enemyPath : NodePath = "/Enemy2"
 
 var beatTracker : BeatTracker
-var enemy : Enemy
+@export var enemy : Enemy2
 var streak : int = 0
 
 func _ready() -> void:
 	beatTracker = get_node(beatTrackerPath)
-	enemy = get_node(enemyPath)
+	#enemy = get_node(enemyPath).get_script() as Enemy2
 	beatTracker.buttonPressed.connect(_on_button_pressed)
 
 func _on_button_pressed(_offset: float) -> void:
@@ -27,3 +27,4 @@ func _on_button_pressed(_offset: float) -> void:
 	else:
 		streak = 0
 		parryMissed.emit()
+	

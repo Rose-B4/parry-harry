@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://c7hnud4exebur"]
+
+[node name="ParryParticle" type="GPUParticles2D" unique_id=471140833]
