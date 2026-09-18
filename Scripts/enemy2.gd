@@ -46,6 +46,7 @@ func getParried() -> void:
 		print("parried")
 		position.x = 1000
 		$"../ParryParticle".Play()
+		$AudioStreamPlayer2D.play()
 		modulate = Color.RED
 		await get_tree().create_timer(0.25).timeout
 		modulate = Color.WHITE

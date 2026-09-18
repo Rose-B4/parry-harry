@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://clwd21j47eium" path="res://Art/harryronin.png" id="4_76e5w"]
 [ext_resource type="Script" uid="uid://c68lsw66c0l7o" path="res://Scenes/player.gd" id="5_kcrqj"]
 [ext_resource type="Texture2D" uid="uid://dyrhg1w6hwyd6" path="res://Art/enemyskeli.png" id="6_06cdl"]
+[ext_resource type="AudioStream" uid="uid://e041lbisl3ly" path="res://Audio/parrysound.wav" id="8_76e5w"]
 [ext_resource type="Script" uid="uid://cm4olej7twq7x" path="res://Scripts/enemy2.gd" id="8_r1hht"]
 [ext_resource type="Script" uid="uid://ttq3c8hf1m7i" path="res://Scenes/score_label.gd" id="8_rt664"]
 [ext_resource type="Script" uid="uid://nlen15tyur7b" path="res://Scenes/score_tracker.gd" id="9_x3vjv"]
@@ -38,6 +39,9 @@ position = Vector2(1000.00006, 325)
 scale = Vector2(0.54823375, 0.59937626)
 texture = ExtResource("6_06cdl")
 script = ExtResource("8_r1hht")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Enemy2" unique_id=61968209]
+stream = ExtResource("8_76e5w")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=9635734]
 
