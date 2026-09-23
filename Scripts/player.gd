@@ -12,7 +12,7 @@ func _ready() -> void:
 	health = maxHealth
 
 func takeDamage(amount: int) -> void:
-	health = max(health - amount, 0)
+	health -= amount
 	healthChanged.emit(health)
-	if health == 0:
+	if health <= 0:
 		died.emit()

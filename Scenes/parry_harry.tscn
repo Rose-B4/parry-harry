@@ -3,4 +3,5 @@
 [ext_resource type="Texture2D" uid="uid://clwd21j47eium" path="res://Art/harryronin.png" id="1_xhd6o"]
 
 [node name="ParryHarry" type="Sprite2D" unique_id=723248695]
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_xhd6o")
