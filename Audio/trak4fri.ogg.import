@@ -2,7 +2,7 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
-uid="uid://dxw1eu60tgnli"
+uid="uid://2r40diixp7l2"
 path="res://.godot/imported/trak4fri.ogg-20435a0ebdcb7aacf98689d9b9503534.oggvorbisstr"
 
 [deps]
@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/trak4fri.ogg-20435a0ebdcb7aacf98689d9b9503534
 
 [params]
 
-loop=true
-loop_offset=0.0
-bpm=120.0
+loop=false
+loop_offset=0
+bpm=0
 beat_count=0
 bar_beats=4

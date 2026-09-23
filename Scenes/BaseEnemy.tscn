@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cfa6rtgb07y0g"]
+
+[ext_resource type="Script" uid="uid://bmc6wqmw6r0u5" path="res://Scripts/Enemy.gd" id="1_6epgf"]
+[ext_resource type="Texture2D" uid="uid://dyrhg1w6hwyd6" path="res://Art/enemyskeli.png" id="1_qu00n"]
+
+[sub_resource type="Animation" id="Animation_6epgf"]
+resource_name = "ChargeAttack"
+length = 0.13333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.25, 0.1), Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.5201081170943102]
+}
+
+[sub_resource type="Animation" id="Animation_7iixi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7iixi"]
+_data = {
+&"ChargeAttack": SubResource("Animation_6epgf"),
+&"RESET": SubResource("Animation_7iixi")
+}
+
+[node name="BaseEnemy" type="Node2D" unique_id=33667339]
+script = ExtResource("1_6epgf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063907107]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_qu00n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=146516785]
+libraries/ = SubResource("AnimationLibrary_7iixi")
+movie_quit_on_finish = true
