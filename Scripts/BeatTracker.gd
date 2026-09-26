@@ -9,8 +9,7 @@ class_name BeatTracker
 @export var callibratedOffset : float = 0
 
 signal quarterBeat(beatNumber : int)
-signal eighthBeat(beatNumber : float)
-signal buttonPressed(successfulQuarterNote: bool, successfulEigthNote: bool, nextQuarterNote : float)
+signal buttonPressed(successfulQuarterNote: bool, nextQuarterNote : int)
 
 var currentBeat : int = 0
 var currentOffset : float = 0
@@ -18,42 +17,36 @@ var m_lastOffset : float = 0
 
 func _process(delta: float) -> void:
 	# get the current position of the music
-	currentOffset = getCurrentBeatPosition()
-	
-	# check if a quarter note just happend
-	if(currentOffset < m_lastOffset):
-		quarterBeat.emit(currentBeat)
-	# check if an eighth note just happened
-	elif(m_lastOffset < 0.5 && currentOffset > 0.5):
-		eighthBeat.emit(currentBeat + 0.5)
+	getCurrentBeatPosition()
 	
 	# check if the player pressed the button
 	if(Input.is_action_just_pressed("ui_accept")):
+		var successfulParryTiming : bool = currentOffset > 1 - allowedOffset && currentOffset < 1
 		buttonPressed.emit(
-			currentOffset > 1 - allowedOffset && currentOffset < 1, # check if the player was within the range of a quarter note
-			currentOffset > 0.5 - allowedOffset && currentOffset < 0.5, # check if the player was within the range of an eigth note
+			successfulParryTiming, # check if the player was within the range of a quarter note
 			currentBeat + 1 # the next quarter note
 		)
+		if(successfulParryTiming):
+			print("player pressed a successful parry")
 	# store the offset this frame to be referenced next frame
 	m_lastOffset = currentOffset
 
 
-# returns the percentage through the beat between 0 and 1
-# ex) 0 = on the quarter beat, 0.5 = on the 8th beat 
-func getCurrentBeatPosition() -> float:
-	var currentPosition = $"..".get_playback_position() + callibratedOffset
-	var offset = floatMod(currentPosition, 60.0/(bpm as float))
-	var offsetAdjusted = offset / (60.0 / bpm as float)
+## returns the percentage through the beat between 0 and 1
+## (ex) 0 = on the quarter beat, 0.5 = on the 8th beat 
+func getCurrentBeatPosition() -> void:
+	var currentPosition = $"..".get_playback_position() + callibratedOffset # get the position in the track relative to the player's calibrated offset
+	var offset = floatMod(currentPosition, 60.0/(bpm as float)) # reduce the number down to just the distance between beats
+	currentOffset = offset / (60.0 / bpm as float) # reduce the number down to a value between 0 and 1
 	
-	# if the beat just rolled over a quarter beat, update the current beat
-	if(offsetAdjusted < m_lastOffset):
+	# if the beat just rolled over a quarter beat, update the current beat and emmit it
+	if(currentOffset < m_lastOffset):
 		currentBeat = floor(currentPosition / (60.0 / bpm as float)) + 1
-		print("current beat: ", currentBeat)
-	
-	return offsetAdjusted
+		print("-------------------------------\n\n-------------------------------\ncurrent beat: ", currentBeat)
+		quarterBeat.emit(currentBeat)
 
 
-# acts as the % operator but woks on floating point number
+## acts as the % operator but woks on floating point number
 func floatMod(a : float, b : float) -> float:
 	while(a > b):
 		a -= b

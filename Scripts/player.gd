@@ -11,8 +11,9 @@ var health : int = maxHealth
 func _ready() -> void:
 	health = maxHealth
 
-func takeDamage(amount: int) -> void:
-	health -= amount
+func takeDamage() -> void:
+	print("player took damage")
+	health -= 1
 	healthChanged.emit(health)
 	if health <= 0:
 		died.emit()
