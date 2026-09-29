@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://ot65cl83sjo6" path="res://Audio/demoBeatExtended.ogg" id="1_y4jh7"]
 [ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
+[ext_resource type="Texture2D" uid="uid://dgry2wsba1r25" path="res://Art/scene.png" id="3_qxria"]
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="4_7rqgy"]
 
 [node name="Node2D" type="Node2D" unique_id=1753197792]
@@ -14,6 +15,11 @@ autoplay = true
 [node name="BeatTracker" type="Node2D" parent="AudioStreamPlayer2D" unique_id=2062475685]
 script = ExtResource("2_tr2i4")
 callibratedOffset = -0.1
+
+[node name="Scene" type="Sprite2D" parent="AudioStreamPlayer2D" unique_id=1552622363]
+position = Vector2(689, 268)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_qxria")
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 position = Vector2(578, 324)
