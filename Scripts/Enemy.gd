@@ -4,13 +4,31 @@ class_name Enemy
 
 @export var targetAttackBeats : Array[int]
 
+var moveAmount : float = 75
+var beatsToEnterScreen : int = 2
+var beatsToApproachPlayer : int = 8
+var beatsToWaitOnScreen : int = 4
+
+var targetMovementBeats : Array[int]
+
 var health : int # will be set later in the ready function
 var wasParriedThisBeat : bool = false
 
 func _ready() -> void:
-	$"../AudioStreamPlayer2D/BeatTracker".quarterBeat.connect(_on_quarter_beat)
-	$"../AudioStreamPlayer2D/BeatTracker".buttonPressed.connect(_on_button_pressed)
+	%BeatTracker.quarterBeat.connect(_on_quarter_beat)
+	%BeatTracker.buttonPressed.connect(_on_button_pressed)
+	targetAttackBeats.sort()
 	health = targetAttackBeats.size()
+	generateMovementBeatMap()
+
+func generateMovementBeatMap() -> void:
+	var startPos : int = targetAttackBeats[0]
+	# create the moves for the enemy to approach the player from the enemy line
+	for i in range(startPos - beatsToApproachPlayer - 1, startPos - 1):
+		targetMovementBeats.append(i)
+	# create the moves for the enemy to come in from off screen and join the enemy line
+	for i in range(startPos - (beatsToApproachPlayer + beatsToWaitOnScreen + beatsToEnterScreen) - 1, startPos - (beatsToApproachPlayer + beatsToWaitOnScreen) - 1):
+		targetMovementBeats.append(i)
 
 #region charge ups and attacks
 ## checks if the enemy should wait, charge an attack, or run an attack
@@ -22,6 +40,9 @@ func _on_quarter_beat(beatNumber: int) -> void:
 	# check if the enemy will attack this turn
 	if(targetAttackBeats.has(beatNumber)):
 		PlayAttack()
+		
+	if(targetMovementBeats.has(beatNumber)):
+		position.x -= moveAmount
 		
 	# check if the enemy has finished all of its attacks. if so, kill it
 	if(beatNumber == targetAttackBeats.max() && $AnimationPlayer.current_animation != "Die"):
@@ -38,13 +59,15 @@ func PlayAttackIndicator() -> void:
 
 func PlayAttack() -> void:
 	if(!wasParriedThisBeat):
-		$"../ParryHarry".takeDamage(1)
+		%ParryHarry.takeDamage(1)
 	$AnimationPlayer.current_animation = "RESET"
 #endregion
 
 #region parry system
 ## runs when the player presses parry. checks if the enemy is attacking this turn and if so, it takes damage
-func _on_button_pressed(successfulQuarterNote: bool, nextQuarterNote: int) -> void:
+func _on_button_pressed(successfulQuarterNote: bool, perfectParry: bool, nextQuarterNote: int) -> void:
+	if(wasParriedThisBeat):
+		return
 	if(targetAttackBeats.has(nextQuarterNote) && successfulQuarterNote):
 		GetParried()
 

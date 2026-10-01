@@ -17,6 +17,7 @@ func _ready() -> void:
 func takeDamage(amount: int) -> void:
 	if isDead:
 		return
+	print("player took ", amount, " damage")
 	health = max(health - amount, 0)
 	damaged.emit()
 	healthChanged.emit(health)

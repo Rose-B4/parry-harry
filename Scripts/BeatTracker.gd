@@ -5,11 +5,12 @@ class_name BeatTracker
 @export var bpm : float = 120
 
 @export var allowedOffset : float = 0.5
+@export var allowedPerfectOffset : float = 0.25
 
 @export var callibratedOffset : float = 0
 
 signal quarterBeat(beatNumber : int)
-signal buttonPressed(successfulQuarterNote: bool, nextQuarterNote : int)
+signal buttonPressed(successfulQuarterNote: bool, perfectParry: bool, nextQuarterNote : int)
 
 var currentBeat : int = 0
 var currentOffset : float = 0
@@ -22,12 +23,17 @@ func _process(delta: float) -> void:
 	# check if the player pressed the button
 	if(Input.is_action_just_pressed("ui_accept")):
 		var successfulParryTiming : bool = currentOffset > 1 - allowedOffset && currentOffset < 1
+		var perfectParryTiming : bool = currentOffset > 1 - allowedPerfectOffset && currentOffset < 1
 		buttonPressed.emit(
 			successfulParryTiming, # check if the player was within the range of a quarter note
+			perfectParryTiming, #check if the player was withn the perfect parry range
 			currentBeat + 1 # the next quarter note
 		)
-		if(successfulParryTiming):
-			print("player pressed a successful parry")
+		if(perfectParryTiming):
+			print("player pressed a perfect parry")
+		elif(successfulParryTiming):
+			print("player parried")
+		
 	# store the offset this frame to be referenced next frame
 	m_lastOffset = currentOffset
 
