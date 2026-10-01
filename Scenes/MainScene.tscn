@@ -20,8 +20,13 @@ callibratedOffset = -0.1
 position = Vector2(578, 324)
 maxHealth = 1
 
-[node name="BaseEnemy" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
+[node name="Enemy0" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
 position = Vector2(820, 339)
+targetAttackBeats = Array[float]([8.0, 12.0, 16.0])
+
+[node name="Enemy1" parent="." unique_id=438035673 instance=ExtResource("4_7rqgy")]
+position = Vector2(821, 411)
+targetAttackBeats = Array[float]([7.0, 11.0, 15.0])
 
 [node name="GameUI" parent="." node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
 player = NodePath("../ParryHarry")
