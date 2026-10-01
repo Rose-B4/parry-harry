@@ -22,12 +22,12 @@ maxHealth = 1
 
 [node name="Enemy0" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
 position = Vector2(820, 339)
-targetAttackBeats = Array[float]([8.0, 12.0, 16.0])
+targetAttackBeats = Array[int]([8, 12, 16])
 
 [node name="Enemy1" parent="." unique_id=438035673 instance=ExtResource("4_7rqgy")]
 position = Vector2(821, 411)
-targetAttackBeats = Array[float]([7.0, 11.0, 15.0])
+targetAttackBeats = Array[int]([7, 11, 15])
 
-[node name="GameUI" parent="." node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
+[node name="GameUI" parent="." unique_id=2074107558 node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
 player = NodePath("../ParryHarry")
 music = NodePath("../AudioStreamPlayer2D")

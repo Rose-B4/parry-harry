@@ -14,9 +14,6 @@ var isDead : bool = false
 func _ready() -> void:
 	health = maxHealth
 
-func takeDamage() -> void:
-	print("player took damage")
-	health -= 1
 func takeDamage(amount: int) -> void:
 	if isDead:
 		return

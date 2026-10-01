@@ -38,7 +38,7 @@ func PlayAttackIndicator() -> void:
 
 func PlayAttack() -> void:
 	if(!wasParriedThisBeat):
-		$"../ParryHarry".takeDamage()
+		$"../ParryHarry".takeDamage(1)
 	$AnimationPlayer.current_animation = "RESET"
 #endregion
 
@@ -52,13 +52,10 @@ func _on_button_pressed(successfulQuarterNote: bool, nextQuarterNote: int) -> vo
 func GetParried() -> void:
 	health -= 1
 	wasParriedThisBeat = true
+	var scoreManager := get_tree().get_first_node_in_group("score_manager") as ScoreManager
+	if scoreManager:
+		scoreManager.registerParry()
 	if(health <= 0):
-func _on_button_pressed(successfulQuarterNote: bool, successfulEigthNote: bool, nextQuarterNote: float) -> void:
-	print("player pressed button.\nQuarter: ", successfulQuarterNote, "\nEigth: ", successfulEigthNote, "\nNext Beat: ", nextQuarterNote)
-	if(nextQuarterNote == targetAttackBeat && successfulQuarterNote):
-		var scoreManager := get_tree().get_first_node_in_group("score_manager") as ScoreManager
-		if scoreManager:
-			scoreManager.registerParry()
 		Die()
 
 ## plays the death animation
