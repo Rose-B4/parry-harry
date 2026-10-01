@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="4_7rqgy"]
+[ext_resource type="Script" uid="uid://b45a7gwfgrke3" path="res://Scripts/HealthBar.gd" id="5_hbar"]
+[ext_resource type="Texture2D" uid="uid://c1jer7rtlhqb8" path="res://Art/HatFull.png" id="6_hatfull"]
+[ext_resource type="Texture2D" uid="uid://bd3aoyfmo0f04" path="res://Art/HatEmpty.png" id="7_hatempty"]
+[ext_resource type="PackedScene" path="res://Scenes/GameOverScreen.tscn" id="8_gameover"]
+[ext_resource type="Script" uid="uid://naj0kwv3541j" path="res://Scripts/ScoreManager.gd" id="9_score"]
+[ext_resource type="FontFile" uid="uid://caaq3yrc58aa1" path="res://Fonts/justicegradout.ttf" id="10_8ju71"]
+[ext_resource type="Script" uid="uid://c6cq3qylh07w8" path="res://Scripts/ScoreDisplay.gd" id="10_scoredisp"]
 
 [node name="Node2D" type="Node2D" unique_id=1753197792]
 
@@ -17,6 +24,60 @@ callibratedOffset = -0.1
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 position = Vector2(578, 324)
+maxHealth = 1
 
 [node name="BaseEnemy" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
 position = Vector2(820, 339)
+
+[node name="ScoreManager" type="Node" parent="." unique_id=293085943 node_paths=PackedStringArray("player")]
+script = ExtResource("9_score")
+player = NodePath("../ParryHarry")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1992553767]
+
+[node name="HealthBar" type="HBoxContainer" parent="HUD" unique_id=1073285465 node_paths=PackedStringArray("player")]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 296.0
+offset_bottom = 80.0
+theme_override_constants/separation = 8
+script = ExtResource("5_hbar")
+player = NodePath("../../ParryHarry")
+fullHatTexture = ExtResource("6_hatfull")
+emptyHatTexture = ExtResource("7_hatempty")
+
+[node name="ScoreDisplay" type="VBoxContainer" parent="HUD" unique_id=1389301914 node_paths=PackedStringArray("scoreManager")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -316.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 156.0
+grow_horizontal = 0
+script = ExtResource("10_scoredisp")
+scoreManager = NodePath("../../ScoreManager")
+
+[node name="ScoreLabel" type="Label" parent="HUD/ScoreDisplay" unique_id=226166173]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 2
+
+[node name="MultiplierLabel" type="Label" parent="HUD/ScoreDisplay" unique_id=457120482]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_8ju71")
+theme_override_font_sizes/font_size = 48
+text = "Combo x1"
+horizontal_alignment = 2
+
+[node name="StreakLabel" type="Label" parent="HUD/ScoreDisplay" unique_id=2073600619]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Streak: 0"
+horizontal_alignment = 2
+
+[node name="GameOverScreen" parent="." unique_id=1132392325 node_paths=PackedStringArray("player", "music", "scoreManager") instance=ExtResource("8_gameover")]
+player = NodePath("../ParryHarry")
+music = NodePath("../AudioStreamPlayer2D")
+scoreManager = NodePath("../ScoreManager")
