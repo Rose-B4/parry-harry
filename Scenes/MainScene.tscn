@@ -21,7 +21,6 @@ callibratedOffset = -0.1
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 unique_name_in_owner = true
 position = Vector2(358, 329)
-maxHealth = 1
 
 [node name="Enemy0" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
 position = Vector2(1200, 339)

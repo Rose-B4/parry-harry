@@ -8,6 +8,7 @@ class_name ScoreManager
 ##   8-11 in a row -> x3
 ##   12+ in a row  -> x4 (stays here until you miss)
 ## Getting hit (a missed parry) resets the streak and the multiplier back to x1.
+## A regular parry is worth 100 points and a perfect parry 200, before the multiplier.
 
 signal scoreChanged(newScore: int)
 signal streakChanged(newStreak: int)
@@ -16,6 +17,7 @@ signal comboBroken(lostStreak: int)
 
 @export var player : Player
 @export var pointsPerParry : int = 100
+@export var pointsPerPerfectParry : int = 200
 @export var parriesPerMultiplier : int = 4
 @export var maxMultiplier : int = 4
 
@@ -34,7 +36,8 @@ func _ready() -> void:
 
 
 ## Call when the player successfully parries an attack.
-func registerParry() -> void:
+## Pass true for a perfect parry to award the bonus points.
+func registerParry(perfect: bool = false) -> void:
 	if player and player.isDead:
 		return
 	streak += 1
@@ -42,7 +45,8 @@ func registerParry() -> void:
 	streakChanged.emit(streak)
 	_updateMultiplier()
 
-	score += pointsPerParry * multiplier
+	var basePoints : int = pointsPerPerfectParry if perfect else pointsPerParry
+	score += basePoints * multiplier
 	scoreChanged.emit(score)
 
 

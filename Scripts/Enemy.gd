@@ -69,15 +69,15 @@ func _on_button_pressed(successfulQuarterNote: bool, perfectParry: bool, nextQua
 	if(wasParriedThisBeat):
 		return
 	if(targetAttackBeats.has(nextQuarterNote) && successfulQuarterNote):
-		GetParried()
+		GetParried(perfectParry)
 
 ## reduced the enemys health by one and checks if it should die now
-func GetParried() -> void:
+func GetParried(perfect: bool = false) -> void:
 	health -= 1
 	wasParriedThisBeat = true
 	var scoreManager := get_tree().get_first_node_in_group("score_manager") as ScoreManager
 	if scoreManager:
-		scoreManager.registerParry()
+		scoreManager.registerParry(perfect)
 	if(health <= 0):
 		Die()
 
