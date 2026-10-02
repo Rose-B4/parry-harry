@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dk3w0gjbhiubw"]
+
+[ext_resource type="Texture2D" uid="uid://xi0ky4dit3v6" path="res://Art/harryparry.png" id="1_82uur"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qfu6"]
+atlas = ExtResource("1_82uur")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivwjk"]
+atlas = ExtResource("1_82uur")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txwvi"]
+atlas = ExtResource("1_82uur")
+region = Rect2(0, 256, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.8,
+"texture": SubResource("AtlasTexture_5qfu6")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ivwjk")
+}],
+"loop": 1,
+"name": &"harrymove",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txwvi")
+}],
+"loop": 1,
+"name": &"harryparry",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"harrystand",
+"speed": 5.0
+}]
