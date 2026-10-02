@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c7825ijxmwnji"]
+
+[ext_resource type="AudioStream" uid="uid://ot65cl83sjo6" path="res://Audio/demoBeatExtended.ogg" id="1_y4jh7"]
+[ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
+[ext_resource type="Script" uid="uid://bqutxx32i2jm6" path="res://Scripts/toggleAudio.gd" id="2_y4jh7"]
+[ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
+[ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="4_7rqgy"]
+[ext_resource type="PackedScene" path="res://Scenes/GameUI.tscn" id="5_gameui"]
+
+[node name="Node2D" type="Node2D" unique_id=1753197792]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1996865690]
+stream = ExtResource("1_y4jh7")
+script = ExtResource("2_y4jh7")
+
+[node name="BeatTracker" type="Node2D" parent="AudioStreamPlayer2D" unique_id=2062475685]
+unique_name_in_owner = true
+script = ExtResource("2_tr2i4")
+callibratedOffset = -0.1
+
+[node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
+unique_name_in_owner = true
+position = Vector2(358, 329)
+
+[node name="Enemy0" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
+position = Vector2(1200, 339)
+targetAttackBeats = Array[int]([20])
+
+[node name="Enemy1" parent="." unique_id=1029869928 instance=ExtResource("4_7rqgy")]
+position = Vector2(1200, 401)
+targetAttackBeats = Array[int]([22])
+
+[node name="GameUI" parent="." unique_id=2074107558 node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
+player = NodePath("../ParryHarry")
+music = NodePath("../AudioStreamPlayer2D")
