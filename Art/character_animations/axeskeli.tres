@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ci8md31c2tfgp"]
+
+[ext_resource type="Texture2D" uid="uid://dd6j47dqpfao1" path="res://Art/swingwalkAxe.png" id="1_j23wv"]
+[ext_resource type="Texture2D" uid="uid://djpvxe7otols8" path="res://Art/skelided.png" id="2_ur3na"]
+[ext_resource type="Texture2D" uid="uid://dyrhg1w6hwyd6" path="res://Art/enemyskeli.png" id="3_ndipx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s3kt"]
+atlas = ExtResource("2_ur3na")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6ifh"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r23ce"]
+atlas = ExtResource("2_ur3na")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf2gp"]
+atlas = ExtResource("2_ur3na")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_806jx"]
+atlas = ExtResource("3_ndipx")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur3na"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndipx"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynco0"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxmpk"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubxt6"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(256, 0, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2s3kt")
+}],
+"loop": 0,
+"name": &"axecorpse",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_o6ifh")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_r23ce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf2gp")
+}],
+"loop": 1,
+"name": &"axeded",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_806jx")
+}],
+"loop": 0,
+"name": &"axestand",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_ur3na")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_ndipx")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ynco0")
+}],
+"loop": 0,
+"name": &"axeswing",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wxmpk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ubxt6")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wxmpk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ubxt6")
+}],
+"loop": 1,
+"name": &"axewalk",
+"speed": 4.0
+}]

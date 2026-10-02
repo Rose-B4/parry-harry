@@ -1,0 +1,71 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dk3w0gjbhiubw"]
+
+[ext_resource type="Texture2D" uid="uid://xi0ky4dit3v6" path="res://Art/harryparry.png" id="1_82uur"]
+[ext_resource type="Texture2D" uid="uid://br4edd5mrtmfp" path="res://Art/harryded.png" id="1_c65ny"]
+[ext_resource type="Texture2D" uid="uid://clwd21j47eium" path="res://Art/harryronin.png" id="2_ymn3p"]
+[ext_resource type="Texture2D" uid="uid://wa1psu6tqimb" path="res://Art/harryparry - Copy.png" id="3_an0qe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmdiy"]
+atlas = ExtResource("1_c65ny")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g757v"]
+atlas = ExtResource("1_c65ny")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qfu6"]
+atlas = ExtResource("1_82uur")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivwjk"]
+atlas = ExtResource("1_82uur")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bgki"]
+atlas = ExtResource("3_an0qe")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46j5j"]
+atlas = ExtResource("2_ymn3p")
+region = Rect2(0, 0, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_fmdiy")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_g757v")
+}],
+"loop": 0,
+"name": &"harryded",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_5qfu6")
+}, {
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_ivwjk")
+}],
+"loop": 1,
+"name": &"harrymove",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bgki")
+}],
+"loop": 0,
+"name": &"harryparry",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46j5j")
+}],
+"loop": 0,
+"name": &"harrystand",
+"speed": 1.0
+}]
