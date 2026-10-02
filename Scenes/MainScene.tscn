@@ -31,7 +31,6 @@ scale = Vector2(1.891, 3.039)
 sprite_frames = ExtResource("5_f140w")
 animation = &"torchflicker"
 autoplay = "torchflicker"
-frame_progress = 0.2654401
 
 [node name="torchflickdiff" type="AnimatedSprite2D" parent="Scene" unique_id=934066620]
 position = Vector2(5.0745735, -193.86127)
