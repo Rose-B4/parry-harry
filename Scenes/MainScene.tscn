@@ -50,10 +50,6 @@ frame_progress = 0.2654401
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1472329224]
 
-[node name="BaseEnemy2" parent="Enemies" unique_id=1978555428 instance=ExtResource("8_f140w")]
-position = Vector2(1200, 200)
-targetAttackBeats = Array[int]([15])
-
 [node name="BaseEnemy3" parent="Enemies" unique_id=809056912 instance=ExtResource("8_f140w")]
 position = Vector2(1200, 258)
 targetAttackBeats = Array[int]([19])
