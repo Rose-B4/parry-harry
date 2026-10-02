@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw40x7arqa3oe"]
 
 [ext_resource type="Script" uid="uid://c68lsw66c0l7o" path="res://Scripts/player.gd" id="1_ahwqt"]
-[ext_resource type="Texture2D" uid="uid://clwd21j47eium" path="res://Art/harryronin.png" id="1_xhd6o"]
+[ext_resource type="Texture2D" uid="uid://xi0ky4dit3v6" path="res://Art/harryparry.png" id="1_xhd6o"]
 
 [node name="ParryHarry" type="Node2D" unique_id=1618290428]
 script = ExtResource("1_ahwqt")
@@ -9,6 +9,9 @@ script = ExtResource("1_ahwqt")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1642110348]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_xhd6o")
+hframes = 2
+vframes = 2
+frame = 1
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=872689451]
 emitting = false
