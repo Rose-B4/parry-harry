@@ -51,6 +51,24 @@ animation = &"torchflicker"
 autoplay = "torchflicker"
 frame_progress = 0.2654401
 
+[node name="ParryAnimatedSprite" type="AnimatedSprite2D" parent="Scene" unique_id=1423426985]
+position = Vector2(735.6174, -249.7002)
+scale = Vector2(0.31320906, 0.49776286)
+sprite_frames = ExtResource("10_6t1o7")
+animation = &"harrystand"
+
+[node name="PokeSkeli" type="AnimatedSprite2D" parent="Scene" unique_id=701184155]
+position = Vector2(680.38116, -410.05814)
+scale = Vector2(0.16356468, 0.30201346)
+sprite_frames = ExtResource("8_xb4mg")
+animation = &"pokestand"
+
+[node name="AxeSkeli" type="AnimatedSprite2D" parent="Scene" unique_id=366105396]
+position = Vector2(757.8901, -382.85455)
+scale = Vector2(0.12528375, 0.24328859)
+sprite_frames = ExtResource("7_8ju71")
+animation = &"axestand"
+
 [node name="Enemies" type="Node2D" parent="." unique_id=1472329224]
 
 [node name="BaseEnemy3" parent="Enemies" unique_id=809056912 instance=ExtResource("8_f140w")]
@@ -481,27 +499,9 @@ targetAttackBeats = Array[int]([222])
 position = Vector2(1200, 291)
 targetAttackBeats = Array[int]([224])
 
-[node name="AxeSkeli" type="AnimatedSprite2D" parent="Enemies" unique_id=366105396]
-position = Vector2(1426.0001, 87)
-scale = Vector2(0.14062513, 0.16992188)
-sprite_frames = ExtResource("7_8ju71")
-animation = &"axestand"
-
-[node name="PokeSkeli" type="AnimatedSprite2D" parent="Enemies" unique_id=701184155]
-position = Vector2(1339, 68)
-scale = Vector2(0.18359369, 0.21093753)
-sprite_frames = ExtResource("8_xb4mg")
-animation = &"pokestand"
-
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 unique_name_in_owner = true
 position = Vector2(358, 329)
-
-[node name="ParryAnimatedSprite" type="AnimatedSprite2D" parent="ParryHarry" unique_id=1423426985]
-position = Vector2(1043, -149)
-scale = Vector2(0.3515625, 0.34765625)
-sprite_frames = ExtResource("10_6t1o7")
-animation = &"harrystand"
 
 [node name="GameUI" parent="." unique_id=2074107558 node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
 player = NodePath("../ParryHarry")
