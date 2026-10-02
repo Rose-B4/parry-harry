@@ -14,6 +14,7 @@ var isDead : bool = false
 func _ready() -> void:
 	health = maxHealth
 	%BeatTracker.quarterBeat.connect(_on_quarter_beat)
+	%BeatTracker.buttonPressed.connect(_on_button_pressed)
 
 func takeDamage(amount: int) -> void:
 	if isDead:
@@ -29,8 +30,31 @@ func takeDamage(amount: int) -> void:
 		died.emit()
 		
 		
-var firstSprite = true
-func _on_quarter_beat() -> void:
-	pass
-	#if(firstSprite):
-		#$Sprite2D.texture = 
+const FRAME_STAND : int = 1
+const FRAME_PARRY : int = 2
+const FRAME_CROUCH : int = 3
+
+## harry holds parry pose for half beat
+@export var parryPoseBeats : float = 0.5
+
+var idleFrame : int = FRAME_STAND
+var parryPoseId : int = 0 # bumped on every parry so an older timer can't cut a newer parry pose short
+
+## alternates between standing (odd beats) and crouching (even beats)
+func _on_quarter_beat(beatNumber : int) -> void:
+	idleFrame = FRAME_STAND if beatNumber % 2 == 1 else FRAME_CROUCH
+	if parryPoseId == 0:
+		$Sprite2D.frame = idleFrame
+
+## shows the parry pose for a moment, then returns to the beat pose
+func _on_button_pressed(_successful: bool, _perfect: bool, _nextQuarterNote: int) -> void:
+	if isDead:
+		return
+	parryPoseId += 1
+	var myId := parryPoseId
+	$Sprite2D.frame = FRAME_PARRY
+	var holdTime : float = parryPoseBeats * 60.0 / float(%BeatTracker.bpm)
+	await get_tree().create_timer(holdTime).timeout
+	if myId == parryPoseId:
+		parryPoseId = 0
+		$Sprite2D.frame = idleFrame
