@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bqutxx32i2jm6" path="res://Scripts/toggleAudio.gd" id="2_y4jh7"]
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="4_7rqgy"]
+[ext_resource type="Texture2D" uid="uid://dgry2wsba1r25" path="res://Art/background_assets/scene.png" id="4_q68mp"]
+[ext_resource type="SpriteFrames" uid="uid://dnr4a7mgywwfu" path="res://Art/background_assets/torch.tres" id="5_f140w"]
 [ext_resource type="PackedScene" path="res://Scenes/GameUI.tscn" id="5_gameui"]
 
 [node name="Node2D" type="Node2D" unique_id=1753197792]
@@ -17,6 +19,26 @@ script = ExtResource("2_y4jh7")
 unique_name_in_owner = true
 script = ExtResource("2_tr2i4")
 callibratedOffset = -0.1
+
+[node name="Scene" type="Sprite2D" parent="." unique_id=1644497449]
+position = Vector2(575.304, 354.39996)
+scale = Vector2(1.1224531, 0.69843745)
+texture = ExtResource("4_q68mp")
+
+[node name="torchflick" type="AnimatedSprite2D" parent="Scene" unique_id=630879536]
+position = Vector2(-271.10617, -205.31541)
+scale = Vector2(1.891, 3.039)
+sprite_frames = ExtResource("5_f140w")
+animation = &"torchflicker"
+autoplay = "torchflicker"
+frame_progress = 0.4299235
+
+[node name="torchflickdiff" type="AnimatedSprite2D" parent="Scene" unique_id=934066620]
+position = Vector2(318.6734, -198.15656)
+scale = Vector2(1.891, 3.039)
+sprite_frames = ExtResource("5_f140w")
+animation = &"torchflicker"
+frame_progress = 0.38954118
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 unique_name_in_owner = true

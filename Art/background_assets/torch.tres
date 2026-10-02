@@ -1,0 +1,45 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dnr4a7mgywwfu"]
+
+[ext_resource type="Texture2D" uid="uid://cuwvmyknxfwej" path="res://Art/torchure.png" id="1_beum4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4yf3"]
+atlas = ExtResource("1_beum4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivkg6"]
+atlas = ExtResource("1_beum4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meq7o"]
+atlas = ExtResource("1_beum4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk5y7"]
+atlas = ExtResource("1_beum4")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4yf3")
+}, {
+"duration": 1.7,
+"texture": SubResource("AtlasTexture_ivkg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meq7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meq7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk5y7")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_meq7o")
+}],
+"loop": 1,
+"name": &"torchflicker",
+"speed": 5.0
+}]
