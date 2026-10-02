@@ -60,6 +60,7 @@ func PlayAttackIndicator() -> void:
 func PlayAttack() -> void:
 	if(!wasParriedThisBeat):
 		%ParryHarry.takeDamage(1)
+		SFX.PlaySound("res://Audio/enemyAttack.ogg")
 	$AnimationPlayer.current_animation = "RESET"
 #endregion
 
@@ -80,6 +81,10 @@ func GetParried(perfect: bool = false) -> void:
 		scoreManager.registerParry(perfect)
 	if(health <= 0):
 		Die()
+	if(perfect):
+		SFX.PlaySound("res://Audio/perfparry.ogg", -3)
+	else:
+		SFX.PlaySound("res://Audio/parry.ogg", -3)	
 
 ## plays the death animation
 func Die() -> void:
