@@ -3,16 +3,24 @@ class_name Player
 
 signal healthChanged(newHealth: int)
 signal died
+signal damaged # fired every time the player gets hit (a missed parry)
 
-@export var maxHealth : int = 100
+# Each point of health is one hat in the HUD
+@export var maxHealth : int = 4
 
 var health : int = maxHealth
+var isDead : bool = false
 
 func _ready() -> void:
 	health = maxHealth
 
 func takeDamage(amount: int) -> void:
-	health -= amount
+	if isDead:
+		return
+	print("player took ", amount, " damage")
+	health = max(health - amount, 0)
+	damaged.emit()
 	healthChanged.emit(health)
 	if health <= 0:
+		isDead = true
 		died.emit()
