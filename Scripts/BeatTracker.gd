@@ -31,8 +31,10 @@ func _process(delta: float) -> void:
 		)
 		if(perfectParryTiming):
 			print("player pressed a perfect parry")
+			SFX.PlaySound("")
 		elif(successfulParryTiming):
 			print("player parried")
+			SFX.PlaySound("")
 		
 	# store the offset this frame to be referenced next frame
 	m_lastOffset = currentOffset

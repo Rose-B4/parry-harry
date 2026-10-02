@@ -5,8 +5,8 @@ class_name Enemy
 @export var targetAttackBeats : Array[int]
 
 var moveAmount : float = 75
-var beatsToEnterScreen : int = 2
-var beatsToApproachPlayer : int = 8
+var beatsToEnterScreen : int = 4
+var beatsToApproachPlayer : int = 6
 var beatsToWaitOnScreen : int = 4
 
 var targetMovementBeats : Array[int]

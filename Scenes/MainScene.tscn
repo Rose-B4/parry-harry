@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
 [ext_resource type="Script" uid="uid://bqutxx32i2jm6" path="res://Scripts/toggleAudio.gd" id="2_y4jh7"]
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
-[ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="4_7rqgy"]
 [ext_resource type="Texture2D" uid="uid://dgry2wsba1r25" path="res://Art/background_assets/scene.png" id="4_q68mp"]
 [ext_resource type="SpriteFrames" uid="uid://dnr4a7mgywwfu" path="res://Art/background_assets/torch.tres" id="5_f140w"]
 [ext_resource type="PackedScene" path="res://Scenes/GameUI.tscn" id="5_gameui"]
+[ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="8_f140w"]
 
 [node name="Node2D" type="Node2D" unique_id=1753197792]
 
@@ -52,14 +52,14 @@ frame_progress = 0.2654401
 unique_name_in_owner = true
 position = Vector2(358, 329)
 
-[node name="Enemy0" parent="." unique_id=33667339 instance=ExtResource("4_7rqgy")]
-position = Vector2(1200, 339)
-targetAttackBeats = Array[int]([20])
-
-[node name="Enemy1" parent="." unique_id=1029869928 instance=ExtResource("4_7rqgy")]
-position = Vector2(1200, 401)
-targetAttackBeats = Array[int]([22])
-
 [node name="GameUI" parent="." unique_id=2074107558 node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
 player = NodePath("../ParryHarry")
 music = NodePath("../AudioStreamPlayer2D")
+
+[node name="BaseEnemy" parent="." unique_id=33667339 instance=ExtResource("8_f140w")]
+position = Vector2(1200, 455)
+targetAttackBeats = Array[int]([20])
+
+[node name="BaseEnemy2" parent="." unique_id=1978555428 instance=ExtResource("8_f140w")]
+position = Vector2(1200, 325)
+targetAttackBeats = Array[int]([24])
