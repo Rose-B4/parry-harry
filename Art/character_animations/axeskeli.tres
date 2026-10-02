@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ci8md31c2tfgp"]
+
+[ext_resource type="Texture2D" uid="uid://dd6j47dqpfao1" path="res://Art/swingwalkAxe.png" id="1_j23wv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur3na"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndipx"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynco0"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxmpk"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubxt6"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(256, 0, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_ur3na")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_ndipx")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ynco0")
+}],
+"loop": 0,
+"name": &"axeswing",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wxmpk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ubxt6")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wxmpk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ubxt6")
+}],
+"loop": 1,
+"name": &"axewalk",
+"speed": 4.0
+}]

@@ -30,15 +30,14 @@ position = Vector2(-271.10617, -205.31541)
 scale = Vector2(1.891, 3.039)
 sprite_frames = ExtResource("5_f140w")
 animation = &"torchflicker"
-autoplay = "torchflicker"
-frame_progress = 0.4299235
+frame_progress = 0.2654401
 
 [node name="torchflickdiff" type="AnimatedSprite2D" parent="Scene" unique_id=934066620]
-position = Vector2(318.6734, -198.15656)
+position = Vector2(318.6734, -198.15657)
 scale = Vector2(1.891, 3.039)
 sprite_frames = ExtResource("5_f140w")
 animation = &"torchflicker"
-frame_progress = 0.38954118
+frame_progress = 0.58079904
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 unique_name_in_owner = true

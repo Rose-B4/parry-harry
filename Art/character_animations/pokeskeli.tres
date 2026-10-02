@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cmadnh7v0hhj7"]
+
+[ext_resource type="Texture2D" uid="uid://dgvee3bd1w1tv" path="res://Art/pokewalkPear.png" id="1_cud37"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ti3n1"]
+atlas = ExtResource("1_cud37")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55vso"]
+atlas = ExtResource("1_cud37")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3advf"]
+atlas = ExtResource("1_cud37")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pagui"]
+atlas = ExtResource("1_cud37")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mphjj"]
+atlas = ExtResource("1_cud37")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qobow"]
+atlas = ExtResource("1_cud37")
+region = Rect2(512, 0, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ti3n1")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_55vso")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_3advf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55vso")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_pagui")
+}],
+"loop": 0,
+"name": &"pokestab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mphjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qobow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mphjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qobow")
+}],
+"loop": 1,
+"name": &"pokewalk",
+"speed": 4.0
+}]
