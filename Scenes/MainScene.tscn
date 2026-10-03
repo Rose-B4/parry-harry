@@ -21,32 +21,8 @@ script = ExtResource("2_tr2i4")
 allowedPerfectOffset = 0.15
 callibratedOffset = -0.1
 
-[node name="Scene" type="Sprite2D" parent="." unique_id=1644497449]
-scale = Vector2(1.1224531, 0.69843745)
-texture = ExtResource("4_q68mp")
-
-[node name="torchflick" type="AnimatedSprite2D" parent="Scene" unique_id=630879536]
-position = Vector2(-269.32437, -218.20132)
-scale = Vector2(1.891, 3.039)
-sprite_frames = ExtResource("5_f140w")
-animation = &"torchflicker"
-autoplay = "torchflicker"
-
-[node name="torchflickdiff" type="AnimatedSprite2D" parent="Scene" unique_id=934066620]
-position = Vector2(5.0745735, -193.86127)
-scale = Vector2(1.891, 3.039)
-sprite_frames = ExtResource("5_f140w")
-animation = &"torchflicker"
-autoplay = "othertorchflick"
-frame_progress = 0.20539041
-
-[node name="torchflick2" type="AnimatedSprite2D" parent="Scene" unique_id=314607090]
-position = Vector2(301.74625, -203.88362)
-scale = Vector2(1.8909998, 3.0389996)
-sprite_frames = ExtResource("5_f140w")
-animation = &"torchflicker"
-autoplay = "torchflicker"
-frame_progress = 0.2654401
+[node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
+unique_name_in_owner = true
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1472329224]
 
@@ -371,9 +347,6 @@ targetAttackBeats = Array[int]([222])
 [node name="BaseEnemy109" parent="Enemies" unique_id=981820657 instance=ExtResource("8_f140w")]
 targetAttackBeats = Array[int]([224])
 
-[node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
-unique_name_in_owner = true
-
 [node name="GameUI" parent="." unique_id=2074107558 node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
 player = NodePath("../ParryHarry")
 music = NodePath("../AudioStreamPlayer2D")
@@ -387,3 +360,42 @@ position = Vector2(0, -337)
 [node name="ScreenRightBound" type="Node2D" parent="." unique_id=635696603]
 unique_name_in_owner = true
 position = Vector2(584, 0)
+
+[node name="Environment" type="Node2D" parent="." unique_id=1881786427]
+z_index = -10
+
+[node name="Background" type="Sprite2D" parent="Environment" unique_id=1644497449]
+position = Vector2(0, 30)
+scale = Vector2(1.1224531, 0.69843745)
+texture = ExtResource("4_q68mp")
+
+[node name="torchflick" type="AnimatedSprite2D" parent="Environment" unique_id=630879536]
+position = Vector2(0, 139.68748)
+scale = Vector2(2.1225588, 2.1225514)
+sprite_frames = ExtResource("5_f140w")
+animation = &"torchflicker"
+autoplay = "torchflicker"
+
+[node name="torchflickdiff" type="AnimatedSprite2D" parent="Environment" unique_id=934066620]
+position = Vector2(0, -139.68748)
+scale = Vector2(2.1225588, 2.1225514)
+sprite_frames = ExtResource("5_f140w")
+animation = &"torchflicker"
+autoplay = "othertorchflick"
+frame_progress = 0.20539041
+
+[node name="torchflick2" type="AnimatedSprite2D" parent="Environment" unique_id=314607090]
+position = Vector2(336.73593, 0)
+scale = Vector2(2.1225586, 2.1225512)
+sprite_frames = ExtResource("5_f140w")
+animation = &"torchflicker"
+autoplay = "torchflicker"
+frame_progress = 0.2654401
+
+[node name="torchflickdiff2" type="AnimatedSprite2D" parent="Environment" unique_id=888955763]
+position = Vector2(-336.73593, 0)
+scale = Vector2(2.1225586, 2.1225512)
+sprite_frames = ExtResource("5_f140w")
+animation = &"torchflicker"
+autoplay = "othertorchflick"
+frame_progress = 0.20539041
