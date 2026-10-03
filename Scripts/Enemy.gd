@@ -20,6 +20,9 @@ var startPosX : PositionX
 enum PositionY {TOP, BOTTOM}
 var startPosY : PositionY
 
+var niceLabel = preload("res://Scenes/nice_label.tscn")
+var perfectLabel = preload("res://Scenes/perfect_label.tscn")
+
 func _ready() -> void:
 	%BeatTracker.quarterBeat.connect(_on_quarter_beat)
 	%BeatTracker.buttonPressed.connect(_on_button_pressed)
@@ -130,10 +133,15 @@ func GetParried(perfect: bool = false) -> void:
 		scoreManager.registerParry(perfect)
 	if(health <= 0):
 		Die()
+	var newEffect
 	if(perfect):
 		SFX.PlaySound("res://Audio/perfparry.ogg", -3)
+		newEffect = perfectLabel.instantiate()
 	else:
-		SFX.PlaySound("res://Audio/parry.ogg", -3)	
+		SFX.PlaySound("res://Audio/parry.ogg", -3)
+		newEffect = niceLabel.instantiate()
+	newEffect.position = position
+	get_tree().root.add_child(newEffect)
 
 ## plays the death animation
 func Die() -> void:

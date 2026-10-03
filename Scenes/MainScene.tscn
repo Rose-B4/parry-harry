@@ -18,7 +18,7 @@ script = ExtResource("2_y4jh7")
 [node name="BeatTracker" type="Node2D" parent="AudioStreamPlayer2D" unique_id=2062475685]
 unique_name_in_owner = true
 script = ExtResource("2_tr2i4")
-allowedPerfectOffset = 0.15
+allowedPerfectOffset = 0.2
 callibratedOffset = -0.1
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
