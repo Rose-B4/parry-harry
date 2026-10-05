@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmc6wqmw6r0u5" path="res://Scripts/Enemy.gd" id="1_6epgf"]
 [ext_resource type="SpriteFrames" uid="uid://ci8md31c2tfgp" path="res://Art/character_animations/axeskeli.tres" id="3_7iixi"]
+[ext_resource type="SpriteFrames" uid="uid://cmadnh7v0hhj7" path="res://Art/character_animations/pokeskeli.tres" id="3_vogiu"]
 
 [sub_resource type="Animation" id="Animation_6epgf"]
 resource_name = "ChargeAttack"
@@ -9,7 +10,7 @@ length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/path = NodePath("AnimatedAxeSprite2D:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -21,7 +22,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:skew")
+tracks/1/path = NodePath("AnimatedAxeSprite2D:skew")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -33,7 +34,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/path = NodePath("AnimatedAxeSprite2D:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -48,7 +49,7 @@ resource_name = "Die"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/path = NodePath("AnimatedAxeSprite2D:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -60,7 +61,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/path = NodePath("AnimatedAxeSprite2D:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -89,7 +90,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/path = NodePath("AnimatedAxeSprite2D:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -101,7 +102,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:skew")
+tracks/1/path = NodePath("AnimatedAxeSprite2D:skew")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -113,7 +114,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:position")
+tracks/2/path = NodePath("AnimatedAxeSprite2D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -125,7 +126,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AnimatedSprite2D:rotation")
+tracks/3/path = NodePath("AnimatedAxeSprite2D:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -137,7 +138,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("AnimatedSprite2D:modulate")
+tracks/4/path = NodePath("AnimatedAxeSprite2D:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -161,7 +162,12 @@ script = ExtResource("1_6epgf")
 libraries/ = SubResource("AnimationLibrary_7iixi")
 movie_quit_on_finish = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1180107292]
+[node name="AnimatedAxeSprite2D" type="AnimatedSprite2D" parent="." unique_id=1180107292]
 scale = Vector2(0.25, 0.25)
 sprite_frames = ExtResource("3_7iixi")
 animation = &"axewalk"
+
+[node name="AnimatedSpearSprite2D" type="AnimatedSprite2D" parent="." unique_id=108653714]
+visible = false
+sprite_frames = ExtResource("3_vogiu")
+animation = &"pokecorpse"
