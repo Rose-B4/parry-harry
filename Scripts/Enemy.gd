@@ -47,6 +47,8 @@ func GetStartingPosition():
 		0:
 			startPosX = PositionX.LEFT
 			startPosY = PositionY.BOTTOM
+	#if(startPosX == PositionX.LEFT):
+		#$AnimatedSprite2D.scale.x *= -1
 
 func generateMovementBeatMap() -> void:
 	var startPos : int = targetAttackBeats[0]
