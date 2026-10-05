@@ -133,6 +133,8 @@ func GetParried(perfect: bool = false) -> void:
 		scoreManager.registerParry(perfect)
 	if(health <= 0):
 		Die()
+	
+	# create nice / perfect popup
 	var newEffect
 	if(perfect):
 		SFX.PlaySound("res://Audio/perfparry.ogg", -3)
@@ -142,6 +144,9 @@ func GetParried(perfect: bool = false) -> void:
 		newEffect = niceLabel.instantiate()
 	newEffect.position = position
 	get_tree().root.add_child(newEffect)
+	
+	# turn harry to face this enemy
+	(%ParryHarry/Sprite2D as Sprite2D).flip_h = startPosX == PositionX.LEFT
 
 ## plays the death animation
 func Die() -> void:
