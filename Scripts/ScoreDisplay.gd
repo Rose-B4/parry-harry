@@ -1,12 +1,12 @@
 extends VBoxContainer
 class_name ScoreDisplay
 
-## Shows the score, combo multiplier and current streak in the HUD.
+## Shows the combo (streak), multiplier and score, stacked and centered at the bottom of the HUD.
 
 @export var scoreManager : ScoreManager
 @export var multiplierColors : Array[Color] = [
 	Color.WHITE,                    # x1
-	Color(1.0, 0.85, 0.2),          # x2
+	Color(0.1, 0.9, 0.9, 1.0),     # x2
 	Color(0.4, 1.0, 0.4),           # x3
 	Color(0.85, 0.45, 1.0),         # x4
 ]
@@ -34,7 +34,7 @@ func _on_score_changed(newScore: int) -> void:
 
 
 func _on_streak_changed(newStreak: int) -> void:
-	m_streakLabel.text = "Streak: %d" % newStreak
+	m_streakLabel.text = "Combo: %d" % newStreak
 
 
 func _on_multiplier_changed(newMultiplier: int) -> void:
@@ -52,7 +52,7 @@ func _on_combo_broken(_lostStreak: int) -> void:
 
 
 func _setMultiplierText(value: int) -> void:
-	m_multiplierLabel.text = "Combo x%d" % value
+	m_multiplierLabel.text = "x%d" % value
 	var index : int = clamp(value - 1, 0, multiplierColors.size() - 1)
 	m_multiplierLabel.add_theme_color_override("font_color", multiplierColors[index])
 
