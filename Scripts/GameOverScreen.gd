@@ -28,8 +28,8 @@ func _ready() -> void:
 
 
 func showGameOver() -> void:
-	if visible:
-		return
+	#if visible:
+		#return
 	visible = true
 	m_retryButton.disabled = true
 	if scoreManager:

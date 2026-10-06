@@ -405,6 +405,7 @@ targetAttackBeats = Array[int]([222])
 targetAttackBeats = Array[int]([224])
 
 [node name="GameUI" parent="." unique_id=2074107558 node_paths=PackedStringArray("player", "music") instance=ExtResource("5_gameui")]
+unique_name_in_owner = true
 player = NodePath("../ParryHarry")
 music = NodePath("../AudioStreamPlayer2D")
 
