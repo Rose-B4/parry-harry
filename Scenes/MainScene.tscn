@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
 [ext_resource type="Texture2D" uid="uid://dgry2wsba1r25" path="res://Art/background_assets/scene.png" id="4_q68mp"]
 [ext_resource type="SpriteFrames" uid="uid://dnr4a7mgywwfu" path="res://Art/background_assets/torch.tres" id="5_f140w"]
-[ext_resource type="PackedScene" path="res://Scenes/GameUI.tscn" id="5_gameui"]
+[ext_resource type="PackedScene" uid="uid://b34iojipk3rq4" path="res://Scenes/GameUI.tscn" id="5_gameui"]
+[ext_resource type="Script" uid="uid://rscefuxqmqsm" path="res://Scripts/CameraController.gd" id="7_4b75m"]
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="8_f140w"]
 [ext_resource type="PackedScene" uid="uid://cwdwlxb00vcly" path="res://Scenes/StageClearUI.tscn" id="9_0iob3"]
 
@@ -21,7 +22,8 @@ script = ExtResource("2_y4jh7")
 unique_name_in_owner = true
 script = ExtResource("2_tr2i4")
 allowedPerfectOffset = 0.2
-callibratedOffset = -0.1
+callibratedOffset = -0.05
+attackCooldownInBeats = 0.3
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 unique_name_in_owner = true
@@ -354,6 +356,10 @@ player = NodePath("../ParryHarry")
 music = NodePath("../AudioStreamPlayer2D")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=233375947]
+script = ExtResource("7_4b75m")
+startZoomOnBeat = 130
+endZoomOnBeat = 148
+zoomOutSpeed = 0.01
 
 [node name="ScreenUpperBound" type="Node2D" parent="." unique_id=591050885]
 unique_name_in_owner = true

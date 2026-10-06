@@ -36,17 +36,18 @@ func _ready() -> void:
 func GetStartingPosition():
 	match targetAttackBeats[0] % 4:
 		1:
-			startPosX = PositionX.LEFT
 			startPosY = PositionY.TOP
+			startPosX = PositionX.LEFT
 		2:
-			startPosX = PositionX.RIGHT
 			startPosY = PositionY.TOP
-		3:
 			startPosX = PositionX.RIGHT
+		3:
 			startPosY = PositionY.BOTTOM
+			startPosX = PositionX.RIGHT
 		0:
-			startPosX = PositionX.LEFT
 			startPosY = PositionY.BOTTOM
+			startPosX = PositionX.LEFT
+		
 	if(startPosX == PositionX.LEFT):
 		scale.x *= -1
 
@@ -55,9 +56,6 @@ func generateMovementBeatMap() -> void:
 	# create the moves for the enemy to approach the player from the enemy line
 	for i in range(startPos - beatsToApproachPlayer - 1, startPos - 1):
 		targetMovementBeats.append(i)
-	# create the moves for the enemy to come in from off screen and join the enemy line
-	#for i in range(startPos - (beatsToApproachPlayer + beatsToWaitOnScreen + beatsToEnterScreen) - 1, startPos - (beatsToApproachPlayer + beatsToWaitOnScreen) - 1):
-		#targetMovementBeats.append(i)
 
 func GoToStartingPos() -> void:
 	match startPosX:
@@ -87,8 +85,9 @@ func _on_quarter_beat(beatNumber: int) -> void:
 		ProcessMovement()
 		
 	# check if the enemy has finished all of its attacks. if so, kill it
-	if(beatNumber == targetAttackBeats.max() && $AnimationPlayer.current_animation != "Die"):
-		Die()
+	if(beatNumber == targetAttackBeats.max() && !wasParriedThisBeat):
+		#Die()
+		$AnimationPlayer.current_animation = "FinishAttack"
 		
 	# reset that the enemy has not yet been parried this beat
 	wasParriedThisBeat = false
@@ -115,7 +114,6 @@ func PlayAttack() -> void:
 	if(!wasParriedThisBeat):
 		%ParryHarry.takeDamage(1)
 		SFX.PlaySound("res://Audio/enemyAttack.ogg")
-	$AnimationPlayer.current_animation = "RESET"
 #endregion
 
 #region parry system

@@ -8,6 +8,14 @@
 atlas = ExtResource("2_ur3na")
 region = Rect2(0, 256, 256, 256)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxmpk"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubxt6"]
+atlas = ExtResource("1_j23wv")
+region = Rect2(256, 0, 256, 256)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_o6ifh"]
 atlas = ExtResource("1_j23wv")
 region = Rect2(0, 0, 256, 256)
@@ -36,14 +44,6 @@ region = Rect2(0, 256, 256, 256)
 atlas = ExtResource("1_j23wv")
 region = Rect2(256, 256, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wxmpk"]
-atlas = ExtResource("1_j23wv")
-region = Rect2(0, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ubxt6"]
-atlas = ExtResource("1_j23wv")
-region = Rect2(256, 0, 256, 256)
-
 [resource]
 animations = [{
 "frames": [{
@@ -51,8 +51,25 @@ animations = [{
 "texture": SubResource("AtlasTexture_2s3kt")
 }],
 "loop": 0,
-"name": &"axecorpse",
+"name": &"corpse",
 "speed": 1.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wxmpk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ubxt6")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wxmpk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ubxt6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 0.5,
@@ -65,7 +82,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_hf2gp")
 }],
 "loop": 1,
-"name": &"axeded",
+"name": &"die",
 "speed": 3.0
 }, {
 "frames": [{
@@ -73,7 +90,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_806jx")
 }],
 "loop": 0,
-"name": &"axestand",
+"name": &"stand",
 "speed": 1.0
 }, {
 "frames": [{
@@ -87,23 +104,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_ynco0")
 }],
 "loop": 0,
-"name": &"axeswing",
+"name": &"swing",
 "speed": 2.0
-}, {
-"frames": [{
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_wxmpk")
-}, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_ubxt6")
-}, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_wxmpk")
-}, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_ubxt6")
-}],
-"loop": 1,
-"name": &"axewalk",
-"speed": 4.0
 }]
