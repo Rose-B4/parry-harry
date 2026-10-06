@@ -64,6 +64,7 @@ _data = {
 }
 
 [node name="Node2D" type="Node2D" unique_id=1753197792]
+texture_filter = 1
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1996865690]
 unique_name_in_owner = true
