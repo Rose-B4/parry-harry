@@ -24,6 +24,7 @@ var niceLabel = preload("res://Scenes/nice_label.tscn")
 var perfectLabel = preload("res://Scenes/perfect_label.tscn")
 
 func _ready() -> void:
+	visible = false
 	%BeatTracker.quarterBeat.connect(_on_quarter_beat)
 	%BeatTracker.buttonPressed.connect(_on_button_pressed)
 	targetAttackBeats.sort()
@@ -94,6 +95,7 @@ func _on_quarter_beat(beatNumber: int) -> void:
 
 ## checks which posX the enemy was supposed to move and moves them in that posX
 func ProcessMovement() -> void:
+	visible = true
 	match startPosX:
 		PositionX.LEFT:  
 			position.x += moveAmountX
