@@ -1,10 +1,6 @@
 extends CanvasLayer
 class_name GameUI
 
-## Drop-in UI prefab for a level: hat health bar, score/combo display,
-## the score manager, and the Game Over screen.
-## Just add GameUI.tscn to a level and assign the Player and Music below.
-
 @export var player : Player
 @export var music : AudioStreamPlayer2D
 
