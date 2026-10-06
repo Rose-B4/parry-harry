@@ -1,58 +1,73 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://50h4u7jh3lin"]
 
-[ext_resource type="Script" path="res://Scripts/GameUI.gd" id="1_gameui"]
+[ext_resource type="Script" uid="uid://dbmlkkdduqnru" path="res://Scripts/GameUI.gd" id="1_gameui"]
 [ext_resource type="Script" uid="uid://naj0kwv3541j" path="res://Scripts/ScoreManager.gd" id="2_score"]
 [ext_resource type="Script" uid="uid://b45a7gwfgrke3" path="res://Scripts/HealthBar.gd" id="3_hbar"]
 [ext_resource type="Texture2D" uid="uid://c1jer7rtlhqb8" path="res://Art/HatFull.png" id="4_hatfull"]
 [ext_resource type="Texture2D" uid="uid://bd3aoyfmo0f04" path="res://Art/HatEmpty.png" id="5_hatempty"]
 [ext_resource type="Script" uid="uid://c6cq3qylh07w8" path="res://Scripts/ScoreDisplay.gd" id="6_scoredisp"]
-[ext_resource type="FontFile" uid="uid://caaq3yrc58aa1" path="res://Fonts/justicegradout.ttf" id="7_combofont"]
+[ext_resource type="FontFile" uid="uid://dbr0fw7vnlrgm" path="res://Fonts/Iceberg-Regular.ttf" id="7_tii1l"]
+[ext_resource type="FontFile" uid="uid://cllijrdvafcdc" path="res://Fonts/PirataOne-Regular.ttf" id="8_8dgta"]
 [ext_resource type="PackedScene" path="res://Scenes/GameOverScreen.tscn" id="8_gameover"]
 
-[node name="GameUI" type="CanvasLayer"]
+[node name="GameUI" type="CanvasLayer" unique_id=1452375070]
 script = ExtResource("1_gameui")
 
-[node name="ScoreManager" type="Node" parent="."]
+[node name="ScoreManager" type="Node" parent="." unique_id=823527665]
 script = ExtResource("2_score")
 
-[node name="HealthBar" type="HBoxContainer" parent="."]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 296.0
-offset_bottom = 80.0
+[node name="HealthBar" type="HBoxContainer" parent="." unique_id=57365930]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -244.0
+offset_right = 200.0
+offset_bottom = -177.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 8
+alignment = 1
 script = ExtResource("3_hbar")
 fullHatTexture = ExtResource("4_hatfull")
 emptyHatTexture = ExtResource("5_hatempty")
 
-[node name="ScoreDisplay" type="VBoxContainer" parent="."]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -316.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 156.0
-grow_horizontal = 0
+[node name="ScoreDisplay" type="VBoxContainer" parent="." unique_id=1042129531]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -238.0
+offset_right = 250.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
 script = ExtResource("6_scoredisp")
 
-[node name="ScoreLabel" type="Label" parent="ScoreDisplay"]
+[node name="StreakLabel" type="Label" parent="ScoreDisplay" unique_id=908991690]
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "0"
-horizontal_alignment = 2
-
-[node name="MultiplierLabel" type="Label" parent="ScoreDisplay"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("7_combofont")
-theme_override_font_sizes/font_size = 48
-text = "Combo x1"
-horizontal_alignment = 2
-
-[node name="StreakLabel" type="Label" parent="ScoreDisplay"]
-layout_mode = 2
+theme_override_fonts/font = ExtResource("7_tii1l")
 theme_override_font_sizes/font_size = 26
-text = "Streak: 0"
-horizontal_alignment = 2
+text = "Combo: 0"
+horizontal_alignment = 1
 
-[node name="GameOverScreen" parent="." instance=ExtResource("8_gameover")]
+[node name="MultiplierLabel" type="Label" parent="ScoreDisplay" unique_id=312436065]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_8dgta")
+theme_override_font_sizes/font_size = 60
+text = "x1"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="ScoreDisplay" unique_id=2076526011]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_tii1l")
+theme_override_font_sizes/font_size = 42
+text = "0"
+horizontal_alignment = 1
+
+[node name="GameOverScreen" parent="." unique_id=1052430566 instance=ExtResource("8_gameover")]
