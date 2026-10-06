@@ -16,3 +16,6 @@ func ShowClearScreen() -> void:
 	$AnimationPlayer.current_animation = "stageClear"
 	
 	
+func GoToGameOver():
+	#queue_free()
+	%GameUI/GameOverScreen.showGameOver()

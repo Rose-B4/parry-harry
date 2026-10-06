@@ -1,7 +1,6 @@
 extends Node
 class_name BeatTracker
 
-
 @export var bpm : float = 120
 
 @export var allowedOffset : float = 0.5
@@ -16,27 +15,44 @@ var currentBeat : int = 0
 var currentOffset : float = 0
 var m_lastOffset : float = 0
 
+var beatsSinceLastAttack : float = 10.0
+@export var attackCooldownInBeats : float = 0.25
+
 func _process(delta: float) -> void:
+	if(!%AudioStreamPlayer2D.playing):
+		return
 	# get the current position of the music
 	getCurrentBeatPosition()
 	
-	# check if the player pressed the button
-	if(Input.is_action_just_pressed("ui_accept")):
-		var successfulParryTiming : bool = currentOffset > 1 - allowedOffset && currentOffset < 1
-		var perfectParryTiming : bool = currentOffset > 1 - allowedPerfectOffset && currentOffset < 1
-		buttonPressed.emit(
-			successfulParryTiming, # check if the player was within the range of a quarter note
-			perfectParryTiming, #check if the player was withn the perfect parry range
-			currentBeat + 1 # the next quarter note
-		)
-		if(perfectParryTiming):
-			print("player pressed a perfect parry")
-		elif(successfulParryTiming):
-			print("player parried")
-		
+	if(m_lastOffset > currentOffset):
+		beatsSinceLastAttack += (1 - m_lastOffset) + currentOffset
+	else:
+		beatsSinceLastAttack += currentOffset - m_lastOffset
+	
 	# store the offset this frame to be referenced next frame
 	m_lastOffset = currentOffset
 
+# runs when the player presses any key
+func _unhandled_key_input(event) -> void:
+	if(!event.is_pressed()):
+		return
+	if(beatsSinceLastAttack < attackCooldownInBeats):
+		return
+	var successfulParryTiming : bool = currentOffset > 1 - allowedOffset && currentOffset < 1
+	var perfectParryTiming : bool = currentOffset > 1 - allowedPerfectOffset && currentOffset < 1
+	buttonPressed.emit(
+		successfulParryTiming, # check if the player was within the range of a quarter note
+		perfectParryTiming, #check if the player was withn the perfect parry range
+		currentBeat + 1 # the next quarter note
+	)
+	
+	beatsSinceLastAttack = 0
+	
+	if(perfectParryTiming):
+		print("player pressed a perfect parry")
+	elif(successfulParryTiming):
+		print("player parried")
+		
 
 ## returns the percentage through the beat between 0 and 1
 ## (ex) 0 = on the quarter beat, 0.5 = on the 8th beat 

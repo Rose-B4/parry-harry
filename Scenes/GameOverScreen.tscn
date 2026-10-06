@@ -1,14 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bl7odo1trrr1k"]
 
-[ext_resource type="Script" path="res://Scripts/GameOverScreen.gd" id="1_gameover"]
+[ext_resource type="Script" uid="uid://bioghor07gt1c" path="res://Scripts/GameOverScreen.gd" id="1_gameover"]
 
-[node name="GameOverScreen" type="CanvasLayer"]
+[node name="GameOverScreen" type="CanvasLayer" unique_id=1325627800]
 process_mode = 3
-layer = 10
-visible = false
+layer = 20
 script = ExtResource("1_gameover")
 
-[node name="Fade" type="ColorRect" parent="."]
+[node name="Fade" type="ColorRect" parent="." unique_id=387920226]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -16,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1897274625]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -31,22 +30,22 @@ grow_vertical = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="Title" type="Label" parent="Content"]
+[node name="Title" type="Label" parent="Content" unique_id=1891699855]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.15, 0.15, 1)
 theme_override_font_sizes/font_size = 72
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="Content"]
+[node name="ScoreLabel" type="Label" parent="Content" unique_id=1258657554]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Score: 0"
 horizontal_alignment = 1
 
-[node name="RetryButton" type="Button" parent="Content"]
+[node name="RetryButton" type="Button" parent="Content" unique_id=123631592]
 custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 32
-text = "Retry"
+text = "Play Again"
