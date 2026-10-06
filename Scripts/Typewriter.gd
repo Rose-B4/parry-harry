@@ -20,8 +20,8 @@ func _unhandled_key_input(event) -> void:
 	
 
 func _ready() -> void:
-	await TypeText("Your name is Harry, and you MUST parry")
-	await TypeText("This is the second dialog box")
-	await TypeText("This is the third")
-	await TypeText("And the last")
+	await TypeText("10 years after the infamous necromancer, Bobby Bones, unleashed his army upon the world...")
+	await TypeText("A lone ronin stands, nonchalantly, in the face of evil, protecting humanity from the oddly rhythmic hordes...")
+	await TypeText("You are Harry...")
+	await TypeText("and for humanity's sake, you must parry...")
 	get_tree().change_scene_to_file("res://Scenes/MainScene.tscn")

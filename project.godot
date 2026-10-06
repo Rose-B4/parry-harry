@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="ParryHarry"
-run/main_scene="uid://c7825ijxmwnji"
+run/main_scene="uid://5yf0s5nep11f"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://Art/icon.svg"
+config/icon="uid://c1jer7rtlhqb8"
 
 [autoload]
 
