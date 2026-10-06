@@ -1,25 +1,54 @@
 extends Node2D
 class_name Enemy
 
-
 @export var targetAttackBeats : Array[int]
 
-var moveAmount : float = 75
-var beatsToEnterScreen : int = 4
-var beatsToApproachPlayer : int = 6
-var beatsToWaitOnScreen : int = 4
+const moveAmountX : float = 65
+const moveAmountY : float = 37
+
+#var beatsToEnterScreen : int = 4
+var beatsToApproachPlayer : int = 8
+#var beatsToWaitOnScreen : int = 4
 
 var targetMovementBeats : Array[int]
 
 var health : int # will be set later in the ready function
 var wasParriedThisBeat : bool = false
 
+enum PositionX {LEFT, RIGHT}
+var startPosX : PositionX
+enum PositionY {TOP, BOTTOM}
+var startPosY : PositionY
+
+var niceLabel = preload("res://Scenes/nice_label.tscn")
+var perfectLabel = preload("res://Scenes/perfect_label.tscn")
+
 func _ready() -> void:
 	%BeatTracker.quarterBeat.connect(_on_quarter_beat)
 	%BeatTracker.buttonPressed.connect(_on_button_pressed)
 	targetAttackBeats.sort()
 	health = targetAttackBeats.size()
+	GetStartingPosition()
 	generateMovementBeatMap()
+	GoToStartingPos()
+
+## sets the enemies' starting position based on which note their first attack is on
+func GetStartingPosition():
+	match targetAttackBeats[0] % 4:
+		1:
+			startPosX = PositionX.LEFT
+			startPosY = PositionY.TOP
+		2:
+			startPosX = PositionX.RIGHT
+			startPosY = PositionY.TOP
+		3:
+			startPosX = PositionX.RIGHT
+			startPosY = PositionY.BOTTOM
+		0:
+			startPosX = PositionX.LEFT
+			startPosY = PositionY.BOTTOM
+	if(startPosX == PositionX.LEFT):
+		scale.x *= -1
 
 func generateMovementBeatMap() -> void:
 	var startPos : int = targetAttackBeats[0]
@@ -27,8 +56,20 @@ func generateMovementBeatMap() -> void:
 	for i in range(startPos - beatsToApproachPlayer - 1, startPos - 1):
 		targetMovementBeats.append(i)
 	# create the moves for the enemy to come in from off screen and join the enemy line
-	for i in range(startPos - (beatsToApproachPlayer + beatsToWaitOnScreen + beatsToEnterScreen) - 1, startPos - (beatsToApproachPlayer + beatsToWaitOnScreen) - 1):
-		targetMovementBeats.append(i)
+	#for i in range(startPos - (beatsToApproachPlayer + beatsToWaitOnScreen + beatsToEnterScreen) - 1, startPos - (beatsToApproachPlayer + beatsToWaitOnScreen) - 1):
+		#targetMovementBeats.append(i)
+
+func GoToStartingPos() -> void:
+	match startPosX:
+		PositionX.LEFT:
+			position.x = -%ScreenRightBound.position.x
+		PositionX.RIGHT:
+			position.x = %ScreenRightBound.position.x
+	match startPosY:
+		PositionY.TOP:
+			position.y = %ScreenUpperBound.position.y
+		PositionY.BOTTOM:
+			position.y = -%ScreenUpperBound.position.y
 
 #region charge ups and attacks
 ## checks if the enemy should wait, charge an attack, or run an attack
@@ -41,8 +82,9 @@ func _on_quarter_beat(beatNumber: int) -> void:
 	if(targetAttackBeats.has(beatNumber)):
 		PlayAttack()
 		
+	# check if the enemy was supposed to move this frame
 	if(targetMovementBeats.has(beatNumber)):
-		position.x -= moveAmount
+		ProcessMovement()
 		
 	# check if the enemy has finished all of its attacks. if so, kill it
 	if(beatNumber == targetAttackBeats.max() && $AnimationPlayer.current_animation != "Die"):
@@ -51,6 +93,18 @@ func _on_quarter_beat(beatNumber: int) -> void:
 	# reset that the enemy has not yet been parried this beat
 	wasParriedThisBeat = false
 
+## checks which posX the enemy was supposed to move and moves them in that posX
+func ProcessMovement() -> void:
+	match startPosX:
+		PositionX.LEFT:  
+			position.x += moveAmountX
+		PositionX.RIGHT:
+			position.x -= moveAmountX
+	match startPosY:
+		PositionY.TOP:
+			position.y += moveAmountY
+		PositionY.BOTTOM:
+			position.y -= moveAmountY
 
 ## plays the attack start up animation
 func PlayAttackIndicator() -> void:
@@ -81,10 +135,20 @@ func GetParried(perfect: bool = false) -> void:
 		scoreManager.registerParry(perfect)
 	if(health <= 0):
 		Die()
+	
+	# create nice / perfect popup
+	var newEffect
 	if(perfect):
 		SFX.PlaySound("res://Audio/perfparry.ogg", -3)
+		newEffect = perfectLabel.instantiate()
 	else:
-		SFX.PlaySound("res://Audio/parry.ogg", -3)	
+		SFX.PlaySound("res://Audio/parry.ogg", -3)
+		newEffect = niceLabel.instantiate()
+	newEffect.position = position
+	get_tree().root.add_child(newEffect)
+	
+	# turn harry to face this enemy
+	(%ParryHarry/Sprite2D as Sprite2D).flip_h = startPosX == PositionX.LEFT
 
 ## plays the death animation
 func Die() -> void:

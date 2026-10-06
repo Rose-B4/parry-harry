@@ -58,3 +58,4 @@ func _on_button_pressed(_successful: bool, _perfect: bool, _nextQuarterNote: int
 	if myId == parryPoseId:
 		parryPoseId = 0
 		$Sprite2D.frame = idleFrame
+	$Sprite2D.flip_h = (_nextQuarterNote % 4 == 0 || _nextQuarterNote % 4 == 1)
