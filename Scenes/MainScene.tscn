@@ -77,7 +77,7 @@ unique_name_in_owner = true
 script = ExtResource("2_tr2i4")
 allowedPerfectOffset = 0.2
 callibratedOffset = -0.05
-attackCooldownInBeats = 0.3
+attackCooldownInBeats = 0.4
 
 [node name="ParryHarry" parent="." unique_id=723248695 instance=ExtResource("3_nhkr4")]
 unique_name_in_owner = true

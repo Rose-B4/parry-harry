@@ -10,6 +10,7 @@ class_name BeatTracker
 
 signal quarterBeat(beatNumber : int)
 signal buttonPressed(successfulQuarterNote: bool, perfectParry: bool, nextQuarterNote : int)
+signal buttonMissed(wasEarly : bool)
 
 var currentBeat : int = 0
 var currentOffset : float = 0
@@ -45,6 +46,11 @@ func _unhandled_key_input(event) -> void:
 		perfectParryTiming, #check if the player was withn the perfect parry range
 		currentBeat + 1 # the next quarter note
 	)
+	
+	if(!successfulParryTiming):
+		var splitBetweenEarlyAndLate = (1.0-allowedOffset)/2
+		var wasEarly : bool = currentOffset > splitBetweenEarlyAndLate
+		buttonMissed.emit(wasEarly)
 	
 	beatsSinceLastAttack = 0
 	

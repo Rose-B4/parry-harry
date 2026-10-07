@@ -11,10 +11,15 @@ signal damaged # fired every time the player gets hit (a missed parry)
 var health : int = maxHealth
 var isDead : bool = false
 
+var earlyPopup = preload("res://Scenes/missEarlyLabel.tscn")
+var latePopup = preload("res://Scenes/missLateLabel.tscn")
+
 func _ready() -> void:
 	health = maxHealth
 	%BeatTracker.quarterBeat.connect(_on_quarter_beat)
 	%BeatTracker.buttonPressed.connect(_on_button_pressed)
+	%BeatTracker.buttonMissed.connect(_on_button_missed)
+	
 
 func takeDamage(amount: int) -> void:
 	if isDead:
@@ -59,3 +64,13 @@ func _on_button_pressed(_successful: bool, _perfect: bool, _nextQuarterNote: int
 		parryPoseId = 0
 		$Sprite2D.frame = idleFrame
 	$Sprite2D.flip_h = (_nextQuarterNote % 4 == 0 || _nextQuarterNote % 4 == 1)
+
+func _on_button_missed(wasEarly : bool):
+	var newEffect
+	if(wasEarly):
+		newEffect = earlyPopup.instantiate()
+	else:
+		newEffect = latePopup.instantiate()
+	get_tree().root.add_child(newEffect)
+	damaged.emit()
+	
