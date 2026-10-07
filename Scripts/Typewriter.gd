@@ -18,7 +18,7 @@ func TypeText(newText : String) -> void:
 	await dialogProgressed
 
 
-func _unhandled_key_input(event) -> void:
+func _unhandled_input(event) -> void:
 	if(event.is_pressed()):
 		isSkippingDialog = true
 		dialogProgressed.emit()

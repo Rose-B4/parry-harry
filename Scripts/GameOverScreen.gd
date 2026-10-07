@@ -28,8 +28,8 @@ func _ready() -> void:
 
 
 func showGameOver() -> void:
-	#if visible:
-		#return
+	if visible:
+		return
 	visible = true
 	m_retryButton.disabled = true
 	if scoreManager:
@@ -58,3 +58,9 @@ func _on_fade_finished() -> void:
 func _on_retry_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if(!event.is_pressed()):
+		return
+	if(!m_retryButton.disabled):
+		_on_retry_pressed()

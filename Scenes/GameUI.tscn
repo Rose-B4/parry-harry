@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://c6cq3qylh07w8" path="res://Scripts/ScoreDisplay.gd" id="6_scoredisp"]
 [ext_resource type="FontFile" uid="uid://dbr0fw7vnlrgm" path="res://Fonts/Iceberg-Regular.ttf" id="7_tii1l"]
 [ext_resource type="FontFile" uid="uid://cllijrdvafcdc" path="res://Fonts/PirataOne-Regular.ttf" id="8_8dgta"]
-[ext_resource type="PackedScene" path="res://Scenes/GameOverScreen.tscn" id="8_gameover"]
+[ext_resource type="PackedScene" uid="uid://bl7odo1trrr1k" path="res://Scenes/GameOverScreen.tscn" id="8_gameover"]
 
 [node name="GameUI" type="CanvasLayer" unique_id=1452375070]
 script = ExtResource("1_gameui")
@@ -71,3 +71,4 @@ text = "0"
 horizontal_alignment = 1
 
 [node name="GameOverScreen" parent="." unique_id=1052430566 instance=ExtResource("8_gameover")]
+visible = false

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
 [ext_resource type="Texture2D" uid="uid://dgry2wsba1r25" path="res://Art/background_assets/scene.png" id="4_q68mp"]
 [ext_resource type="SpriteFrames" uid="uid://dnr4a7mgywwfu" path="res://Art/background_assets/torch.tres" id="5_f140w"]
-[ext_resource type="PackedScene" uid="uid://b34iojipk3rq4" path="res://Scenes/GameUI.tscn" id="5_gameui"]
+[ext_resource type="PackedScene" uid="uid://50h4u7jh3lin" path="res://Scenes/GameUI.tscn" id="5_gameui"]
 [ext_resource type="Script" uid="uid://rscefuxqmqsm" path="res://Scripts/CameraController.gd" id="7_4b75m"]
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="8_f140w"]
 [ext_resource type="PackedScene" uid="uid://cwdwlxb00vcly" path="res://Scenes/StageClearUI.tscn" id="9_0iob3"]
@@ -432,21 +432,6 @@ position = Vector2(0, 30)
 scale = Vector2(1.1224531, 0.69843745)
 texture = ExtResource("4_q68mp")
 
-[node name="torchflick" type="AnimatedSprite2D" parent="Environment" unique_id=630879536]
-position = Vector2(0, 139.68748)
-scale = Vector2(2.1225588, 2.1225514)
-sprite_frames = ExtResource("5_f140w")
-animation = &"torchflicker"
-autoplay = "torchflicker"
-
-[node name="torchflickdiff" type="AnimatedSprite2D" parent="Environment" unique_id=934066620]
-position = Vector2(0, -139.68748)
-scale = Vector2(2.1225588, 2.1225514)
-sprite_frames = ExtResource("5_f140w")
-animation = &"torchflicker"
-autoplay = "othertorchflick"
-frame_progress = 0.20539041
-
 [node name="torchflick2" type="AnimatedSprite2D" parent="Environment" unique_id=314607090]
 position = Vector2(336.73593, 0)
 scale = Vector2(2.1225586, 2.1225512)
@@ -467,6 +452,7 @@ frame_progress = 0.20539041
 visible = false
 
 [node name="FadeIn" type="CanvasLayer" parent="." unique_id=1013434796]
+visible = false
 script = ExtResource("11_8ju71")
 
 [node name="ColorRect" type="ColorRect" parent="FadeIn" unique_id=2026985673]
