@@ -10,13 +10,15 @@ class_name BeatTracker
 
 signal quarterBeat(beatNumber : int)
 signal buttonPressed(successfulQuarterNote: bool, perfectParry: bool, nextQuarterNote : int)
-signal buttonMissed(wasEarly : bool)
+signal buttonMissed(wasEarly : bool, enemyIsAttacking : bool)
 
 var currentBeat : int = 0
 var currentOffset : float = 0
 var m_lastOffset : float = 0
 
-var beatsSinceLastAttack : float = 10.0
+var enemyWillAttackNextBeat : bool = false
+
+var beatsSinceLastParry : float = 10.0
 @export var attackCooldownInBeats : float = 0.25
 
 func _process(delta: float) -> void:
@@ -26,33 +28,45 @@ func _process(delta: float) -> void:
 	getCurrentBeatPosition()
 	
 	if(m_lastOffset > currentOffset):
-		beatsSinceLastAttack += (1 - m_lastOffset) + currentOffset
+		beatsSinceLastParry += (1 - m_lastOffset) + currentOffset
 	else:
-		beatsSinceLastAttack += currentOffset - m_lastOffset
+		beatsSinceLastParry += currentOffset - m_lastOffset
 	
 	# store the offset this frame to be referenced next frame
 	m_lastOffset = currentOffset
 
 # runs when the player presses any key
 func _unhandled_key_input(event) -> void:
+	# make sure the player pressed a key down instead of releasing the key
 	if(!event.is_pressed()):
 		return
-	if(beatsSinceLastAttack < attackCooldownInBeats):
+	# check if the attack is in cooldown
+	if(beatsSinceLastParry < attackCooldownInBeats):
 		return
+	
+	beatsSinceLastParry = 0
+	
 	var successfulParryTiming : bool = currentOffset > 1 - allowedOffset && currentOffset < 1
 	var perfectParryTiming : bool = currentOffset > 1 - allowedPerfectOffset && currentOffset < 1
+	
+	# if the player pressed the button with the wrong timing, emit that they missed
+	if(!successfulParryTiming):
+		var splitBetweenEarlyAndLate = (1.0-allowedOffset)/2
+		var wasEarly : bool = currentOffset > splitBetweenEarlyAndLate
+		buttonMissed.emit(wasEarly, true)
+		
+	# if the player pressed the right timing on an attack with no enemies, emit that they missed
+	elif(successfulParryTiming && !enemyWillAttackNextBeat):
+		buttonMissed.emit(false, false)
+	
+	
 	buttonPressed.emit(
 		successfulParryTiming, # check if the player was within the range of a quarter note
 		perfectParryTiming, #check if the player was withn the perfect parry range
 		currentBeat + 1 # the next quarter note
 	)
 	
-	if(!successfulParryTiming):
-		var splitBetweenEarlyAndLate = (1.0-allowedOffset)/2
-		var wasEarly : bool = currentOffset > splitBetweenEarlyAndLate
-		buttonMissed.emit(wasEarly)
 	
-	beatsSinceLastAttack = 0
 	
 	if(perfectParryTiming):
 		print("player pressed a perfect parry")
@@ -69,6 +83,7 @@ func getCurrentBeatPosition() -> void:
 	
 	# if the beat just rolled over a quarter beat, update the current beat and emmit it
 	if(currentOffset < m_lastOffset):
+		enemyWillAttackNextBeat = false
 		currentBeat = floor(currentPosition / (60.0 / bpm as float)) + 1
 		print("-------------------------------\n\n-------------------------------\ncurrent beat: ", currentBeat)
 		quarterBeat.emit(currentBeat)

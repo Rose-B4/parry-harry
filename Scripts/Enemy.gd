@@ -76,6 +76,7 @@ func _on_quarter_beat(beatNumber: int) -> void:
 	# check if the enemy will attack next turn
 	if (targetAttackBeats.has(beatNumber + 1)):
 		PlayAttackIndicator()
+		(%BeatTracker as BeatTracker).enemyWillAttackNextBeat = true
 	
 	# check if the enemy will attack this turn
 	if(targetAttackBeats.has(beatNumber)):

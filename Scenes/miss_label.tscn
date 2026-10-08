@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cltxge7isk3ml"]
+
+[ext_resource type="PackedScene" uid="uid://b62bc78h3mq0v" path="res://Scenes/nice_label.tscn" id="1_t3jf0"]
+
+[node name="POW_Label" unique_id=1170296472 instance=ExtResource("1_t3jf0")]
+
+[node name="Label" parent="." index="1" unique_id=70657054]
+offset_right = 64.0
+text = "miss...."

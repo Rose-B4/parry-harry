@@ -13,6 +13,7 @@ var isDead : bool = false
 
 var earlyPopup = preload("res://Scenes/missEarlyLabel.tscn")
 var latePopup = preload("res://Scenes/missLateLabel.tscn")
+var missPopup = preload("res://Scenes/miss_label.tscn")
 
 func _ready() -> void:
 	health = maxHealth
@@ -65,12 +66,14 @@ func _on_button_pressed(_successful: bool, _perfect: bool, _nextQuarterNote: int
 		$Sprite2D.frame = idleFrame
 	$Sprite2D.flip_h = (_nextQuarterNote % 4 == 0 || _nextQuarterNote % 4 == 1)
 
-func _on_button_missed(wasEarly : bool):
+func _on_button_missed(wasEarly : bool, enemyWillAttack : bool):
 	var newEffect
 	if(wasEarly):
 		newEffect = earlyPopup.instantiate()
 	else:
 		newEffect = latePopup.instantiate()
+	if(!enemyWillAttack):
+		newEffect = missPopup.instantiate()
 	get_tree().root.add_child(newEffect)
 	damaged.emit()
 	
