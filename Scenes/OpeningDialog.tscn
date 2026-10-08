@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://5yf0s5nep11f"]
 
+[ext_resource type="FontFile" uid="uid://dbr0fw7vnlrgm" path="res://Fonts/Iceberg-Regular.ttf" id="1_c8ita"]
 [ext_resource type="Script" uid="uid://dvifmcxpjprm3" path="res://Scripts/Typewriter.gd" id="1_msn62"]
 
 [sub_resource type="Animation" id="Animation_msn62"]
@@ -67,6 +68,7 @@ offset_top = 162.0
 offset_bottom = -239.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_c8ita")
 theme_override_font_sizes/normal_font_size = 60
 text = "Lorum Ipsum Something something something....."
 horizontal_alignment = 1
@@ -81,6 +83,7 @@ offset_top = 464.0
 offset_bottom = -128.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_c8ita")
 theme_override_font_sizes/font_size = 40
 text = "Press Any Key To Continue"
 horizontal_alignment = 1

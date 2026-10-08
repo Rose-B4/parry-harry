@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b62bc78h3mq0v"]
 
 [ext_resource type="Script" uid="uid://0vg5jfxn6ptf" path="res://Scripts/HitLabel.gd" id="1_fbgpb"]
+[ext_resource type="FontFile" uid="uid://dbr0fw7vnlrgm" path="res://Fonts/Iceberg-Regular.ttf" id="2_21rc5"]
 
 [sub_resource type="Animation" id="Animation_fbgpb"]
 length = 0.001
@@ -70,7 +71,8 @@ script = ExtResource("1_fbgpb")
 libraries/ = SubResource("AnimationLibrary_afxir")
 
 [node name="Label" type="Label" parent="." unique_id=70657054]
-offset_right = 43.0
-offset_bottom = 34.0
+offset_right = 61.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("2_21rc5")
 theme_override_font_sizes/font_size = 30
 text = "NICE"

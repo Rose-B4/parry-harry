@@ -26,7 +26,8 @@ func _unhandled_input(event) -> void:
 
 func _ready() -> void:
 	$"../AnimationPlayer".current_animation = "flashButton"
-	await TypeText("10 years after the infamous necromancer,\nBobby Bones, unleashed his army upon the world...")
+	await TypeText("This game is intended to be\nexperienced with audio.")
+	await TypeText("10 years after the infamous necromancer, Bobby Bones, unleashed his army\nupon the world...")
 	await TypeText("A lone ronin stands, nonchalantly, in the\nface of evil, protecting humanity from\nthe oddly rhythmic hordes...")
 	await TypeText("You are Harry...")
 	await TypeText("and for humanity's sake...\nYOU MUST PARRY...")
