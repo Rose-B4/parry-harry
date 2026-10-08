@@ -13,6 +13,11 @@ class_name GameOverScreen
 @onready var m_content : Control = $Content
 @onready var m_retryButton : Button = $Content/RetryButton
 @onready var m_scoreLabel : Label = $Content/ScoreLabel
+@onready var m_title : Label = $Content/Title
+
+## Title shown when the screen comes up after finishing the level (dying keeps "GAME OVER")
+@export var stageClearTitle : String = "STAGE CLEAR!"
+@export var stageClearColor : Color = Color(1.0, 0.85, 0.2)
 
 func _ready() -> void:
 	# keep running while the game is paused so the button still works
@@ -27,10 +32,14 @@ func _ready() -> void:
 		push_warning("GameOverScreen has no player assigned")
 
 
-func showGameOver() -> void:
+## stageCleared: true when the level was finished, swaps the title to the stage clear text
+func showGameOver(stageCleared: bool = false) -> void:
 	if visible:
 		return
 	visible = true
+	if stageCleared:
+		m_title.text = stageClearTitle
+		m_title.add_theme_color_override("font_color", stageClearColor)
 	m_retryButton.disabled = true
 	if scoreManager:
 		m_scoreLabel.text = "Score: %d\nBest Streak: %d" % [scoreManager.score, scoreManager.bestStreak]

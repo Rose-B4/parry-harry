@@ -18,4 +18,4 @@ func ShowClearScreen() -> void:
 	
 func GoToGameOver():
 	#queue_free()
-	%GameUI/GameOverScreen.showGameOver()
+	%GameUI/GameOverScreen.showGameOver(true)
