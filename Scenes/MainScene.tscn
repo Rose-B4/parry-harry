@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://6qm84p16nxdh" path="res://Scripts/BeatTracker.gd" id="2_tr2i4"]
 [ext_resource type="Script" uid="uid://bqutxx32i2jm6" path="res://Scripts/toggleAudio.gd" id="2_y4jh7"]
 [ext_resource type="PackedScene" uid="uid://dw40x7arqa3oe" path="res://Scenes/parry_harry.tscn" id="3_nhkr4"]
-[ext_resource type="Texture2D" uid="uid://dgry2wsba1r25" path="res://Art/background_assets/scene.png" id="4_q68mp"]
 [ext_resource type="SpriteFrames" uid="uid://dnr4a7mgywwfu" path="res://Art/background_assets/torch.tres" id="5_f140w"]
 [ext_resource type="PackedScene" uid="uid://50h4u7jh3lin" path="res://Scenes/GameUI.tscn" id="5_gameui"]
 [ext_resource type="Script" uid="uid://rscefuxqmqsm" path="res://Scripts/CameraController.gd" id="7_4b75m"]
+[ext_resource type="Texture2D" uid="uid://kw1hkclqff4c" path="res://Art/background_assets/newScene.png" id="8_8ju71"]
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="8_f140w"]
 [ext_resource type="PackedScene" uid="uid://cwdwlxb00vcly" path="res://Scenes/StageClearUI.tscn" id="9_0iob3"]
 [ext_resource type="Script" uid="uid://syvytmkp640b" path="res://Scripts/FadeIn.gd" id="11_8ju71"]
@@ -428,9 +428,9 @@ position = Vector2(584, 0)
 z_index = -10
 
 [node name="Background" type="Sprite2D" parent="Environment" unique_id=1644497449]
-position = Vector2(0, 30)
+position = Vector2(0, 21)
 scale = Vector2(1.1224531, 0.69843745)
-texture = ExtResource("4_q68mp")
+texture = ExtResource("8_8ju71")
 
 [node name="torchflick2" type="AnimatedSprite2D" parent="Environment" unique_id=314607090]
 position = Vector2(336.73593, 0)
