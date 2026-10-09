@@ -65,6 +65,7 @@ func _on_fade_finished() -> void:
 
 
 func _on_retry_pressed() -> void:
+	SFX.StopAllSounds()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	

@@ -34,6 +34,8 @@ func takeDamage(amount: int) -> void:
 	if health <= 0:
 		isDead = true
 		died.emit()
+		SFX.PlaySound("res://Audio/death.ogg")
+		SFX.PlaySound("res://Audio/gameOver.ogg")
 		
 		
 const FRAME_STAND : int = 1
@@ -76,4 +78,5 @@ func _on_button_missed(wasEarly : bool, enemyWillAttack : bool):
 		newEffect = missPopup.instantiate()
 	get_tree().root.add_child(newEffect)
 	damaged.emit()
+	SFX.PlaySound("res://Audio/miss.ogg")
 	

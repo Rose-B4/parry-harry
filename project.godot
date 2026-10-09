@@ -21,6 +21,7 @@ SFX="*uid://c3hstgbnkxqhv"
 
 [display]
 
+window/size/resizable=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

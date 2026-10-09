@@ -129,6 +129,7 @@ func _on_button_pressed(successfulQuarterNote: bool, perfectParry: bool, nextQua
 
 ## reduced the enemys health by one and checks if it should die now
 func GetParried(perfect: bool = false) -> void:
+	%Tutorial.visible = false
 	health -= 1
 	wasParriedThisBeat = true
 	var scoreManager := get_tree().get_first_node_in_group("score_manager") as ScoreManager
