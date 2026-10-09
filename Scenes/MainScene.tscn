@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cfa6rtgb07y0g" path="res://Scenes/BaseEnemy.tscn" id="8_f140w"]
 [ext_resource type="PackedScene" uid="uid://cwdwlxb00vcly" path="res://Scenes/StageClearUI.tscn" id="9_0iob3"]
 [ext_resource type="Script" uid="uid://syvytmkp640b" path="res://Scripts/FadeIn.gd" id="11_8ju71"]
+[ext_resource type="FontFile" uid="uid://dbr0fw7vnlrgm" path="res://Fonts/Iceberg-Regular.ttf" id="12_xb4mg"]
 
 [sub_resource type="Animation" id="Animation_xb4mg"]
 length = 0.001
@@ -473,13 +474,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -88.0
-offset_top = -143.0
-offset_right = 89.0
-offset_bottom = -104.0
+offset_left = -206.0
+offset_top = -138.0
+offset_right = 208.0
+offset_bottom = -55.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 23
+theme_override_fonts/font = ExtResource("12_xb4mg")
+theme_override_font_sizes/font_size = 32
 text = "Enemies will attack on the beat.
 Press any key to parry."
 horizontal_alignment = 1
